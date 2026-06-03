@@ -5,12 +5,12 @@
  * carrusel de personajes, modal del tráiler y el Easter Egg.
  */
 
-import { initTheme } from './theme.js';
-import { initScrollAnimations } from './animations.js';
-import { registerLightboxGroup } from './lightbox.js';
-import { initContactoForm } from './contacto.js';
+import { initTheme } from "./theme.js";
+import { initScrollAnimations } from "./animations.js";
+import { registerLightboxGroup } from "./lightbox.js";
+import { initContactoForm } from "./contacto.js";
 
-document.addEventListener('DOMContentLoaded', () => {
+document.addEventListener("DOMContentLoaded", () => {
   // 1. Inicializar Módulos Globales
   initTheme();
   initScrollAnimations();
@@ -22,26 +22,26 @@ document.addEventListener('DOMContentLoaded', () => {
   handleScrollAnchors();
 
   // 4. Inicializar Lógicas Específicas de Páginas
-  
+
   // Elementos de la Página de Inicio (index.html)
-  if (document.getElementById('char-slider')) {
+  if (document.getElementById("char-slider")) {
     initCharacterSlider();
   }
-  if (document.getElementById('trailer-dialog')) {
+  if (document.getElementById("trailer-dialog")) {
     initTrailerVideo();
   }
-  if (document.getElementById('arco-inicios')) {
+  if (document.getElementById("arco-inicios")) {
     initKageBunshinEasterEgg();
   }
 
   // Elementos de la Página de Galería (galeria.html)
-  if (document.querySelector('.masonry-grid')) {
+  if (document.querySelector(".masonry-grid")) {
     // Registrar el grupo de lightbox para las imágenes Masonry
-    registerLightboxGroup('.masonry-item');
+    registerLightboxGroup(".masonry-item");
   }
 
   // Elementos de la Página de Contacto (contacto.html)
-  if (document.getElementById('shinobi-mission-form')) {
+  if (document.getElementById("shinobi-mission-form")) {
     initContactoForm();
   }
 });
@@ -51,50 +51,52 @@ document.addEventListener('DOMContentLoaded', () => {
  * e implementa comportamiento tipo Acordeón para el dropdown anidado.
  */
 function initMobileMenu() {
-  const openBtn = document.getElementById('menu-open');
-  const closeBtn = document.getElementById('menu-close');
-  const offcanvas = document.getElementById('offcanvas');
-  const overlay = document.getElementById('offcanvas-overlay');
-  
+  const openBtn = document.getElementById("menu-open");
+  const closeBtn = document.getElementById("menu-close");
+  const offcanvas = document.getElementById("offcanvas");
+  const overlay = document.getElementById("offcanvas-overlay");
+
   if (!openBtn || !closeBtn || !offcanvas || !overlay) return;
 
   const openMenu = () => {
-    offcanvas.classList.add('is-open');
-    overlay.classList.add('is-visible');
-    document.body.style.overflow = 'hidden';
+    offcanvas.classList.add("is-open");
+    overlay.classList.add("is-visible");
+    document.body.style.overflow = "hidden";
   };
 
   const closeMenu = () => {
-    offcanvas.classList.remove('is-open');
-    overlay.classList.remove('is-visible');
-    document.body.style.overflow = '';
+    offcanvas.classList.remove("is-open");
+    overlay.classList.remove("is-visible");
+    document.body.style.overflow = "";
   };
 
-  openBtn.addEventListener('click', openMenu);
-  closeBtn.addEventListener('click', closeMenu);
-  overlay.addEventListener('click', closeMenu);
+  openBtn.addEventListener("click", openMenu);
+  closeBtn.addEventListener("click", closeMenu);
+  overlay.addEventListener("click", closeMenu);
 
   // Cerrar menú al hacer clic en enlaces normales de navegación
-  const navLinks = offcanvas.querySelectorAll('.offcanvas__link:not(.offcanvas__dropdown-toggle-trigger)');
-  const dropdownLinks = offcanvas.querySelectorAll('.offcanvas__dropdown-link');
-  
-  [...navLinks, ...dropdownLinks].forEach(link => {
-    link.addEventListener('click', () => {
+  const navLinks = offcanvas.querySelectorAll(
+    ".offcanvas__link:not(.offcanvas__dropdown-toggle-trigger)",
+  );
+  const dropdownLinks = offcanvas.querySelectorAll(".offcanvas__dropdown-link");
+
+  [...navLinks, ...dropdownLinks].forEach((link) => {
+    link.addEventListener("click", () => {
       // Retrasar el cierre un instante para permitir suavidad en la interacción
       setTimeout(closeMenu, 150);
     });
   });
 
   // Comportamiento del Acordeón "Arcos" en el Off-canvas
-  const dropdownToggle = offcanvas.querySelector('.offcanvas__dropdown-toggle');
-  const dropdownMenu = offcanvas.querySelector('.offcanvas__dropdown-menu');
+  const dropdownToggle = offcanvas.querySelector(".offcanvas__dropdown-toggle");
+  const dropdownMenu = offcanvas.querySelector(".offcanvas__dropdown-menu");
 
   if (dropdownToggle && dropdownMenu) {
-    dropdownToggle.addEventListener('click', (e) => {
+    dropdownToggle.addEventListener("click", (e) => {
       e.preventDefault();
-      const isOpen = dropdownMenu.classList.toggle('is-open');
-      dropdownToggle.classList.toggle('is-open', isOpen);
-      dropdownToggle.setAttribute('aria-expanded', isOpen ? 'true' : 'false');
+      const isOpen = dropdownMenu.classList.toggle("is-open");
+      dropdownToggle.classList.toggle("is-open", isOpen);
+      dropdownToggle.setAttribute("aria-expanded", isOpen ? "true" : "false");
     });
   }
 }
@@ -112,20 +114,21 @@ function handleScrollAnchors() {
    * @param {HTMLElement} target - Elemento destino del scroll.
    */
   const scrollToTargetWithOffset = (target) => {
-    const targetPosition = target.getBoundingClientRect().top + window.pageYOffset;
+    const targetPosition =
+      target.getBoundingClientRect().top + window.pageYOffset;
     const offsetPosition = targetPosition - (HEADER_HEIGHT + GAP);
 
     window.scrollTo({
       top: offsetPosition,
-      behavior: 'smooth'
+      behavior: "smooth",
     });
   };
 
   // Interceptar clics en enlaces de la misma página
-  document.querySelectorAll('a[href^="#"]').forEach(anchor => {
-    anchor.addEventListener('click', function(e) {
-      const href = this.getAttribute('href');
-      if (href === '#') return;
+  document.querySelectorAll('a[href^="#"]').forEach((anchor) => {
+    anchor.addEventListener("click", function (e) {
+      const href = this.getAttribute("href");
+      if (href === "#") return;
 
       const target = document.querySelector(href);
       if (target) {
@@ -140,7 +143,7 @@ function handleScrollAnchors() {
     const target = document.querySelector(window.location.hash);
     if (target) {
       // Retraso para que el navegador complete el renderizado antes de calcular posiciones
-      window.addEventListener('load', () => {
+      window.addEventListener("load", () => {
         setTimeout(() => {
           scrollToTargetWithOffset(target);
         }, 150);
@@ -154,73 +157,73 @@ function handleScrollAnchors() {
  * Maneja el desplazamiento por botones y la expansión individual en un modal de zoom.
  */
 function initCharacterSlider() {
-  const slider = document.getElementById('char-slider');
-  const prevBtn = document.getElementById('slider-prev');
-  const nextBtn = document.getElementById('slider-next');
+  const slider = document.getElementById("char-slider");
+  const prevBtn = document.getElementById("slider-prev");
+  const nextBtn = document.getElementById("slider-next");
 
   if (!slider) return;
 
   // 1. Navegación por flechas laterales
   if (prevBtn && nextBtn) {
-    prevBtn.addEventListener('click', () => {
+    prevBtn.addEventListener("click", () => {
       // Mover el slider aproximadamente una tarjeta y media hacia la izquierda
-      slider.scrollBy({ left: -300, behavior: 'smooth' });
+      slider.scrollBy({ left: -300, behavior: "smooth" });
     });
 
-    nextBtn.addEventListener('click', () => {
+    nextBtn.addEventListener("click", () => {
       // Mover el slider aproximadamente una tarjeta y media hacia la derecha
-      slider.scrollBy({ left: 300, behavior: 'smooth' });
+      slider.scrollBy({ left: 300, behavior: "smooth" });
     });
   }
 
   // 2. Expansión de detalles en overlay (Efecto zoom en pantalla completa)
-  const overlay = document.getElementById('char-expanded-overlay');
-  const closeBtn = document.getElementById('char-expanded-close');
-  const detailImg = overlay.querySelector('.char-detail__img');
-  const detailName = overlay.querySelector('.char-detail__name');
-  const detailDesc = overlay.querySelector('.char-detail__desc');
+  const overlay = document.getElementById("char-expanded-overlay");
+  const closeBtn = document.getElementById("char-expanded-close");
+  const detailImg = overlay.querySelector(".char-detail__img");
+  const detailName = overlay.querySelector(".char-detail__name");
+  const detailDesc = overlay.querySelector(".char-detail__desc");
 
   if (!overlay || !closeBtn || !detailImg || !detailName || !detailDesc) return;
 
-  const charCards = slider.querySelectorAll('.char-card');
+  const charCards = slider.querySelectorAll(".char-card");
 
-  charCards.forEach(card => {
-    card.addEventListener('click', () => {
+  charCards.forEach((card) => {
+    card.addEventListener("click", () => {
       const name = card.dataset.name;
       const desc = card.dataset.desc;
       // Obtener el srcset e imagen principal de la tarjeta
-      const img = card.querySelector('.char-card__img');
-      
+      const img = card.querySelector(".char-card__img");
+
       detailImg.src = img.src;
       if (img.srcset) {
         detailImg.srcset = img.srcset;
       } else {
-        detailImg.removeAttribute('srcset');
+        detailImg.removeAttribute("srcset");
       }
       detailImg.alt = img.alt;
-      
+
       detailName.textContent = name;
       detailDesc.textContent = desc;
 
-      overlay.classList.add('is-visible');
-      document.body.style.overflow = 'hidden';
+      overlay.classList.add("is-visible");
+      document.body.style.overflow = "hidden";
     });
   });
 
   const closeOverlay = () => {
-    overlay.classList.remove('is-visible');
-    document.body.style.overflow = '';
+    overlay.classList.remove("is-visible");
+    document.body.style.overflow = "";
   };
 
-  closeBtn.addEventListener('click', closeOverlay);
-  overlay.addEventListener('click', (e) => {
+  closeBtn.addEventListener("click", closeOverlay);
+  overlay.addEventListener("click", (e) => {
     if (e.target === overlay) {
       closeOverlay();
     }
   });
 
-  document.addEventListener('keydown', (e) => {
-    if (e.key === 'Escape' && overlay.classList.contains('is-visible')) {
+  document.addEventListener("keydown", (e) => {
+    if (e.key === "Escape" && overlay.classList.contains("is-visible")) {
       closeOverlay();
     }
   });
@@ -230,39 +233,43 @@ function initCharacterSlider() {
  * Controla el modal de reproducción de video en la sección Hero (Patrón Facade).
  */
 function initTrailerVideo() {
-  const facade = document.getElementById('trailer-facade');
-  const dialog = document.getElementById('trailer-dialog');
-  const closeBtn = dialog ? dialog.querySelector('.dialog-modal__close') : null;
-  const iframe = dialog ? dialog.querySelector('.dialog-modal__video') : null;
+  const facade = document.getElementById("trailer-facade");
+  const dialog = document.getElementById("trailer-dialog");
+  const closeBtn = dialog ? dialog.querySelector(".dialog-modal__close") : null;
+  const iframe = dialog ? dialog.querySelector(".dialog-modal__video") : null;
 
   if (!facade || !dialog || !closeBtn || !iframe) return;
 
-  facade.addEventListener('click', () => {
+  facade.addEventListener("click", () => {
     // Inyectar el video de YouTube con auto-play una vez que el usuario hace clic en el facade
-    iframe.src = 'https://www.youtube.com/embed/GcgDuB6ShyY?autoplay=1&rel=0&modestbranding=1';
+    iframe.src =
+      "https://www.youtube.com/embed/GcgDuB6ShyY?autoplay=1&rel=0&modestbranding=1";
     dialog.showModal();
-    document.body.style.overflow = 'hidden';
+    document.body.style.overflow = "hidden";
   });
 
   const closeTrailer = () => {
     dialog.close();
     // Limpieza de audio: remover el src del iframe interrumpe la transmisión instantáneamente
-    iframe.src = '';
-    document.body.style.overflow = '';
+    iframe.src = "";
+    document.body.style.overflow = "";
   };
 
-  closeBtn.addEventListener('click', closeTrailer);
-  
+  closeBtn.addEventListener("click", closeTrailer);
+
   // Detener el video si se presiona la tecla ESC o se hace clic en el backdrop
-  dialog.addEventListener('close', () => {
-    iframe.src = '';
-    document.body.style.overflow = '';
+  dialog.addEventListener("close", () => {
+    iframe.src = "";
+    document.body.style.overflow = "";
   });
 
-  dialog.addEventListener('click', (e) => {
+  dialog.addEventListener("click", (e) => {
     const rect = dialog.getBoundingClientRect();
-    const isInDialog = (rect.top <= e.clientY && e.clientY <= rect.top + rect.height &&
-      rect.left <= e.clientX && e.clientX <= rect.left + rect.width);
+    const isInDialog =
+      rect.top <= e.clientY &&
+      e.clientY <= rect.top + rect.height &&
+      rect.left <= e.clientX &&
+      e.clientX <= rect.left + rect.width;
     if (!isInDialog) {
       closeTrailer();
     }
@@ -274,14 +281,16 @@ function initTrailerVideo() {
  * Al hacer triple click en el primer arco, se crean clones de sombra.
  */
 function initKageBunshinEasterEgg() {
-  const firstArcVignette = document.querySelector('#arco-inicios .arco-block__vignette');
+  const firstArcVignette = document.querySelector(
+    "#arco-inicios .arco-block__vignette",
+  );
   if (!firstArcVignette) return;
 
-  const originalImg = firstArcVignette.querySelector('.arco-block__img');
+  const originalImg = firstArcVignette.querySelector(".arco-block__img");
   let clickCount = 0;
   let clickTimer = null;
 
-  firstArcVignette.addEventListener('click', () => {
+  firstArcVignette.addEventListener("click", () => {
     clickCount++;
     clearTimeout(clickTimer);
 
@@ -298,38 +307,41 @@ function initKageBunshinEasterEgg() {
 
   const triggerKageBunshin = () => {
     // Evitar disparos repetidos antes de que finalice la animación anterior
-    if (firstArcVignette.classList.contains('kb-shake')) return;
+    if (firstArcVignette.classList.contains("kb-shake")) return;
 
     // 1. Añadir temblor
-    firstArcVignette.classList.add('kb-shake');
+    firstArcVignette.classList.add("kb-shake");
 
     // 2. Crear nube de humo (puff)
-    const smoke = document.createElement('div');
-    smoke.className = 'kb-smoke';
+    const smoke = document.createElement("div");
+    smoke.className = "kb-smoke";
     firstArcVignette.appendChild(smoke);
 
     // 3. Crear Clones (Izquierda y Derecha)
-    const cloneLeft = document.createElement('img');
+    const cloneLeft = document.createElement("img");
     cloneLeft.src = originalImg.src;
-    cloneLeft.srcset = originalImg.srcset || '';
-    cloneLeft.alt = 'Clon de Sombra Izquierdo';
-    cloneLeft.className = 'kb-clone kb-clone--left';
+    cloneLeft.srcset = originalImg.srcset || "";
+    cloneLeft.alt = "Clon de Sombra Izquierdo";
+    cloneLeft.className = "kb-clone kb-clone--left";
 
-    const cloneRight = document.createElement('img');
+    const cloneRight = document.createElement("img");
     cloneRight.src = originalImg.src;
-    cloneRight.srcset = originalImg.srcset || '';
-    cloneRight.alt = 'Clon de Sombra Derecho';
-    cloneRight.className = 'kb-clone kb-clone--right';
+    cloneRight.srcset = originalImg.srcset || "";
+    cloneRight.alt = "Clon de Sombra Derecho";
+    cloneRight.className = "kb-clone kb-clone--right";
 
     firstArcVignette.appendChild(cloneLeft);
     firstArcVignette.appendChild(cloneRight);
 
     // Reproducir un sonido de Ninja en consola para los dev fans
-    console.log("%c¡Kage Bunshin no Jutsu! 忍", "color: #FF7A00; font-size: 20px; font-weight: bold; text-shadow: 1px 1px 2px black;");
+    console.log(
+      "%c¡Kage Bunshin no Jutsu! 忍",
+      "color: #FF7A00; font-size: 20px; font-weight: bold; text-shadow: 1px 1px 2px black;",
+    );
 
     // 4. Limpieza del DOM tras expirar la animación (2 segundos)
     setTimeout(() => {
-      firstArcVignette.classList.remove('kb-shake');
+      firstArcVignette.classList.remove("kb-shake");
       smoke.remove();
       cloneLeft.remove();
       cloneRight.remove();

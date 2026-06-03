@@ -11,7 +11,7 @@ class Lightbox {
     this.element = null;
     this.imgElement = null;
     this.captionElement = null;
-    
+
     // Coordenadas para gestos táctiles
     this.touchStartX = 0;
     this.touchEndX = 0;
@@ -24,14 +24,14 @@ class Lightbox {
    * Crea dinámicamente la estructura del Lightbox si no existe en el DOM.
    */
   createDomStructure() {
-    this.element = document.getElementById('lightbox-component');
+    this.element = document.getElementById("lightbox-component");
     if (!this.element) {
-      this.element = document.createElement('div');
-      this.element.id = 'lightbox-component';
-      this.element.className = 'lightbox';
-      this.element.setAttribute('role', 'dialog');
-      this.element.setAttribute('aria-modal', 'true');
-      this.element.setAttribute('aria-label', 'Visualizador de imágenes');
+      this.element = document.createElement("div");
+      this.element.id = "lightbox-component";
+      this.element.className = "lightbox";
+      this.element.setAttribute("role", "dialog");
+      this.element.setAttribute("aria-modal", "true");
+      this.element.setAttribute("aria-label", "Visualizador de imágenes");
 
       this.element.innerHTML = `
         <button class="lightbox__close" aria-label="Cerrar visualizador">
@@ -60,8 +60,10 @@ class Lightbox {
       document.body.appendChild(this.element);
     }
 
-    this.imgElement = this.element.querySelector('.lightbox__img');
-    this.captionElement = this.element.querySelector('.lightbox__caption-content');
+    this.imgElement = this.element.querySelector(".lightbox__img");
+    this.captionElement = this.element.querySelector(
+      ".lightbox__caption-content",
+    );
   }
 
   /**
@@ -69,9 +71,9 @@ class Lightbox {
    */
   bindEvents() {
     // Cierre
-    const closeBtn = this.element.querySelector('.lightbox__close');
-    closeBtn.addEventListener('click', () => this.close());
-    this.element.addEventListener('click', (e) => {
+    const closeBtn = this.element.querySelector(".lightbox__close");
+    closeBtn.addEventListener("click", () => this.close());
+    this.element.addEventListener("click", (e) => {
       // Cerrar si se hace clic fuera del contenedor de la imagen o de los botones
       if (e.target === this.element) {
         this.close();
@@ -79,37 +81,45 @@ class Lightbox {
     });
 
     // Navegación
-    const prevBtn = this.element.querySelector('.lightbox__nav--prev');
-    const nextBtn = this.element.querySelector('.lightbox__nav--next');
+    const prevBtn = this.element.querySelector(".lightbox__nav--prev");
+    const nextBtn = this.element.querySelector(".lightbox__nav--next");
 
-    prevBtn.addEventListener('click', (e) => {
+    prevBtn.addEventListener("click", (e) => {
       e.stopPropagation();
       this.showPrev();
     });
 
-    nextBtn.addEventListener('click', (e) => {
+    nextBtn.addEventListener("click", (e) => {
       e.stopPropagation();
       this.showNext();
     });
 
     // Teclado
-    document.addEventListener('keydown', (e) => {
-      if (!this.element.classList.contains('is-open')) return;
+    document.addEventListener("keydown", (e) => {
+      if (!this.element.classList.contains("is-open")) return;
 
-      if (e.key === 'Escape') this.close();
-      if (e.key === 'ArrowLeft') this.showPrev();
-      if (e.key === 'ArrowRight') this.showNext();
+      if (e.key === "Escape") this.close();
+      if (e.key === "ArrowLeft") this.showPrev();
+      if (e.key === "ArrowRight") this.showNext();
     });
 
     // Gestos táctiles (Swipe)
-    this.element.addEventListener('touchstart', (e) => {
-      this.touchStartX = e.changedTouches[0].screenX;
-    }, { passive: true });
+    this.element.addEventListener(
+      "touchstart",
+      (e) => {
+        this.touchStartX = e.changedTouches[0].screenX;
+      },
+      { passive: true },
+    );
 
-    this.element.addEventListener('touchend', (e) => {
-      this.touchEndX = e.changedTouches[0].screenX;
-      this.handleSwipe();
-    }, { passive: true });
+    this.element.addEventListener(
+      "touchend",
+      (e) => {
+        this.touchEndX = e.changedTouches[0].screenX;
+        this.handleSwipe();
+      },
+      { passive: true },
+    );
   }
 
   /**
@@ -138,8 +148,8 @@ class Lightbox {
   open(groupElements, startIndex) {
     this.activeGroup = groupElements;
     this.currentIndex = startIndex;
-    this.element.classList.add('is-open');
-    document.body.style.overflow = 'hidden'; // Evitar scroll de fondo
+    this.element.classList.add("is-open");
+    document.body.style.overflow = "hidden"; // Evitar scroll de fondo
     this.updateImageContent();
   }
 
@@ -147,18 +157,18 @@ class Lightbox {
    * Cierra el visualizador del lightbox.
    */
   close() {
-    this.element.classList.remove('is-open');
-    document.body.style.overflow = ''; // Restaurar scroll
-    
+    this.element.classList.remove("is-open");
+    document.body.style.overflow = ""; // Restaurar scroll
+
     // Limpiar src al cerrar para liberar memoria y evitar flashes de imagen al reabrir
     setTimeout(() => {
       if (this.imgElement) {
-        this.imgElement.src = '';
-        this.imgElement.srcset = '';
-        this.imgElement.alt = '';
+        this.imgElement.src = "";
+        this.imgElement.srcset = "";
+        this.imgElement.alt = "";
       }
       if (this.captionElement) {
-        this.captionElement.textContent = '';
+        this.captionElement.textContent = "";
       }
     }, 300);
   }
@@ -168,7 +178,9 @@ class Lightbox {
    */
   showPrev() {
     if (this.activeGroup.length <= 1) return;
-    this.currentIndex = (this.currentIndex - 1 + this.activeGroup.length) % this.activeGroup.length;
+    this.currentIndex =
+      (this.currentIndex - 1 + this.activeGroup.length) %
+      this.activeGroup.length;
     this.updateImageContent();
   }
 
@@ -189,27 +201,34 @@ class Lightbox {
     if (!currentTrigger) return;
 
     // Buscar la imagen real dentro del disparador
-    const imgInside = currentTrigger.tagName === 'IMG' ? currentTrigger : currentTrigger.querySelector('img');
-    const src = imgInside ? (currentTrigger.dataset.largeSrc || imgInside.src) : '';
-    const srcset = imgInside ? (currentTrigger.dataset.largeSrcset || imgInside.srcset) : '';
-    const alt = imgInside ? imgInside.alt : '';
+    const imgInside =
+      currentTrigger.tagName === "IMG"
+        ? currentTrigger
+        : currentTrigger.querySelector("img");
+    const src = imgInside
+      ? currentTrigger.dataset.largeSrc || imgInside.src
+      : "";
+    const srcset = imgInside
+      ? currentTrigger.dataset.largeSrcset || imgInside.srcset
+      : "";
+    const alt = imgInside ? imgInside.alt : "";
     const caption = currentTrigger.dataset.caption || alt;
 
-    this.imgElement.classList.remove('is-visible');
-    
+    this.imgElement.classList.remove("is-visible");
+
     // Inyectar datos
     this.imgElement.src = src;
     if (srcset) {
       this.imgElement.srcset = srcset;
     } else {
-      this.imgElement.removeAttribute('srcset');
+      this.imgElement.removeAttribute("srcset");
     }
     this.imgElement.alt = alt;
     this.captionElement.textContent = caption;
 
     // Animación suave de entrada al cargar la imagen
     this.imgElement.onload = () => {
-      this.imgElement.classList.add('is-visible');
+      this.imgElement.classList.add("is-visible");
     };
   }
 }
@@ -224,21 +243,23 @@ const instance = new Lightbox();
  */
 export function registerLightboxGroup(triggerSelector, groupAttribute = null) {
   const elements = Array.from(document.querySelectorAll(triggerSelector));
-  
+
   elements.forEach((trigger, idx) => {
-    trigger.addEventListener('click', (e) => {
+    trigger.addEventListener("click", (e) => {
       e.preventDefault();
-      
+
       let filteredGroup = elements;
       let targetIndex = idx;
-      
+
       // Si se especifica un atributo de grupo, filtrar solo los elementos que coincidan
       if (groupAttribute) {
         const groupVal = trigger.getAttribute(groupAttribute);
-        filteredGroup = elements.filter(el => el.getAttribute(groupAttribute) === groupVal);
+        filteredGroup = elements.filter(
+          (el) => el.getAttribute(groupAttribute) === groupVal,
+        );
         targetIndex = filteredGroup.indexOf(trigger);
       }
-      
+
       instance.open(filteredGroup, targetIndex);
     });
   });

@@ -10,7 +10,7 @@
  * @returns {void}
  */
 export function initTheme() {
-  const themeBtn = document.getElementById('theme-switcher');
+  const themeBtn = document.getElementById("theme-switcher");
   if (!themeBtn) return;
 
   /**
@@ -20,24 +20,29 @@ export function initTheme() {
    * @param {boolean} isDark - Estado actual del tema oscuro.
    */
   const updateThemeIcon = (isDark) => {
-    const useTag = themeBtn.querySelector('use');
+    const useTag = themeBtn.querySelector("use");
     if (useTag) {
-      useTag.setAttribute('href', `assets/icons/sprite.svg#${isDark ? 'sun' : 'moon'}`);
+      useTag.setAttribute(
+        "href",
+        `assets/icons/sprite.svg#${isDark ? "sun" : "moon"}`,
+      );
     }
     themeBtn.setAttribute(
-      'aria-label',
-      isDark ? 'Cambiar a modo claro' : 'Cambiar a modo oscuro'
+      "aria-label",
+      isDark ? "Cambiar a modo claro" : "Cambiar a modo oscuro",
     );
   };
 
   // Sincronizar el estado inicial del icono basándose en la clase actual del <html>
-  const isDarkInitial = document.documentElement.classList.contains('dark-theme');
+  const isDarkInitial =
+    document.documentElement.classList.contains("dark-theme");
   updateThemeIcon(isDarkInitial);
 
   // Escuchar el clic para alternar temas
-  themeBtn.addEventListener('click', () => {
-    const isDarkActive = document.documentElement.classList.toggle('dark-theme');
-    localStorage.setItem('theme', isDarkActive ? 'dark' : 'light');
+  themeBtn.addEventListener("click", () => {
+    const isDarkActive =
+      document.documentElement.classList.toggle("dark-theme");
+    localStorage.setItem("theme", isDarkActive ? "dark" : "light");
     updateThemeIcon(isDarkActive);
   });
 }

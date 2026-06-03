@@ -1,337 +1,787 @@
-<!DOCTYPE html>
+<!doctype html>
 <html lang="es">
-<head>
-  <meta charset="UTF-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  
-  <title>Galería de Momentos Icónicos | Naruto - Uzumaki Origins</title>
-  <meta name="description" content="Visualiza momentos clave de Naruto Parte 1 en nuestra galería interactiva. Escenas memorables, combates ninja y paneles legendarios optimizados en AVIF/WebP.">
-  <meta name="theme-color" content="#FF7A00">
-  
-  <!-- Open Graph / Facebook -->
-  <meta property="og:type" content="website">
-  <meta property="og:title" content="Galería de Momentos Icónicos | Naruto - Uzumaki Origins">
-  <meta property="og:description" content="Visualiza momentos clave de Naruto Parte 1 en nuestra galería interactiva con efecto lightbox.">
-  <meta property="og:image" content="assets/img/galeria-arco2-naruto-aura-zorro-800w.jpg">
-  <meta property="og:url" content="https://uzumakiorigins.com/galeria.html">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
 
-  <!-- Twitter Cards -->
-  <meta name="twitter:card" content="summary_large_image">
-  <meta name="twitter:title" content="Galería de Momentos Icónicos | Naruto - Uzumaki Origins">
-  <meta name="twitter:description" content="Visualiza momentos clave de Naruto Parte 1 en nuestra galería interactiva.">
-  <meta name="twitter:image" content="assets/img/galeria-arco2-naruto-aura-zorro-800w.jpg">
+    <title>Galería de Momentos Icónicos | Naruto - Uzumaki Origins</title>
+    <meta
+      name="description"
+      content="Visualiza momentos clave de Naruto Parte 1 en nuestra galería interactiva. Escenas memorables, combates ninja y paneles legendarios optimizados en AVIF/WebP."
+    />
+    <meta name="theme-color" content="#FF7A00" />
 
-  <!-- Preloads críticos -->
-  <link rel="preload" href="assets/fonts/oswald-v57-latin-700.woff2" as="font" type="font/woff2" crossorigin>
-  <link rel="preload" href="assets/fonts/inter-v20-latin-regular.woff2" as="font" type="font/woff2" crossorigin>
+    <!-- Open Graph / Facebook -->
+    <meta property="og:type" content="website" />
+    <meta
+      property="og:title"
+      content="Galería de Momentos Icónicos | Naruto - Uzumaki Origins"
+    />
+    <meta
+      property="og:description"
+      content="Visualiza momentos clave de Naruto Parte 1 en nuestra galería interactiva con efecto lightbox."
+    />
+    <meta
+      property="og:image"
+      content="assets/img/galeria-arco2-naruto-aura-zorro-800w.jpg"
+    />
+    <meta property="og:url" content="https://uzumakiorigins.com/galeria.html" />
 
-  <!-- Estilos globales -->
-  <link rel="stylesheet" href="css/style.css">
+    <!-- Twitter Cards -->
+    <meta name="twitter:card" content="summary_large_image" />
+    <meta
+      name="twitter:title"
+      content="Galería de Momentos Icónicos | Naruto - Uzumaki Origins"
+    />
+    <meta
+      name="twitter:description"
+      content="Visualiza momentos clave de Naruto Parte 1 en nuestra galería interactiva."
+    />
+    <meta
+      name="twitter:image"
+      content="assets/img/galeria-arco2-naruto-aura-zorro-800w.jpg"
+    />
 
-  <!-- Lógica de prevención de FOUC -->
-  <script>
-    (function() {
-      const savedTheme = localStorage.getItem('theme');
-      const prefersDark = window.matchMedia('(prefers-color-scheme: dark)').matches;
-      if (savedTheme === 'dark' || (!savedTheme && prefersDark)) {
-        document.documentElement.classList.add('dark-theme');
-      } else {
-        document.documentElement.classList.remove('dark-theme');
-      }
-    })();
-  </script>
-</head>
-<body>
+    <!-- Preloads críticos -->
+    <link
+      rel="preload"
+      href="assets/fonts/oswald-v57-latin-700.woff2"
+      as="font"
+      type="font/woff2"
+      crossorigin
+    />
+    <link
+      rel="preload"
+      href="assets/fonts/inter-v20-latin-regular.woff2"
+      as="font"
+      type="font/woff2"
+      crossorigin
+    />
 
-  <!-- HEADER STICKY -->
-  <header class="header">
-    <div class="container-fluid header__container">
-      <a href="index.html" class="logo" id="logo-link">
-        <img class="logo__img" src="assets/icons/logo-uzumaki-origins.svg" alt="Logotipo Uzumaki Origins" width="48" height="48" loading="eager">
-        <span class="logo__text">Uzumaki Origins</span>
-      </a>
+    <!-- Estilos globales -->
+    <link rel="stylesheet" href="css/style.css" />
 
-      <!-- Navegación Escritorio (>= 1024px) -->
-      <nav class="nav" aria-label="Navegación principal">
-        <ul class="nav__list">
-          <li><a href="index.html" class="nav__link">Inicio</a></li>
-          <li class="nav__item nav__item--dropdown">
-            <a href="index.html#arcos" class="nav__link">Arcos</a>
-            <button class="nav__dropdown-toggle" aria-expanded="false" aria-label="Abrir submenú de arcos">
-              <svg class="icon-svg" aria-hidden="true">
-                <use href="assets/icons/sprite.svg#chevron-down"></use>
-              </svg>
-            </button>
-            <ul class="nav__dropdown-menu">
-              <li><a href="index.html#arco-inicios" class="nav__dropdown-link">1. Inicios</a></li>
-              <li><a href="index.html#arco-olas" class="nav__dropdown-link">2. País de las Olas</a></li>
-              <li><a href="index.html#arco-chunin" class="nav__dropdown-link">3. Exámenes Chūnin</a></li>
-              <li><a href="index.html#arco-destruccion" class="nav__dropdown-link">4. Destrucción de Konoha</a></li>
-              <li><a href="index.html#arco-busqueda-tsunade" class="nav__dropdown-link">5. Búsqueda de Tsunade</a></li>
-              <li><a href="index.html#arco-recuperacion-sasuke" class="nav__dropdown-link">6. Recuperación de Sasuke</a></li>
-              <li><a href="index.html#arco-partida" class="nav__dropdown-link">7. Partida</a></li>
+    <!-- Lógica de prevención de FOUC -->
+    <script>
+      (function () {
+        const savedTheme = localStorage.getItem("theme");
+        const prefersDark = window.matchMedia(
+          "(prefers-color-scheme: dark)",
+        ).matches;
+        if (savedTheme === "dark" || (!savedTheme && prefersDark)) {
+          document.documentElement.classList.add("dark-theme");
+        } else {
+          document.documentElement.classList.remove("dark-theme");
+        }
+      })();
+    </script>
+  </head>
+  <body>
+    <!-- HEADER STICKY -->
+    <header class="header">
+      <div class="container-fluid header__container">
+        <a href="index.html" class="logo" id="logo-link">
+          <img
+            class="logo__img"
+            src="assets/icons/logo-uzumaki-origins.svg"
+            alt="Logotipo Uzumaki Origins"
+            width="48"
+            height="48"
+            loading="eager"
+          />
+          <span class="logo__text">Uzumaki Origins</span>
+        </a>
+
+        <!-- Navegación Escritorio (>= 1024px) -->
+        <nav class="nav" aria-label="Navegación principal">
+          <ul class="nav__list">
+            <li><a href="index.html" class="nav__link">Inicio</a></li>
+            <li class="nav__item nav__item--dropdown">
+              <a href="index.html#arcos" class="nav__link">Arcos</a>
+              <button
+                class="nav__dropdown-toggle"
+                aria-expanded="false"
+                aria-label="Abrir submenú de arcos"
+              >
+                <svg class="icon-svg" aria-hidden="true">
+                  <use href="assets/icons/sprite.svg#chevron-down"></use>
+                </svg>
+              </button>
+              <ul class="nav__dropdown-menu">
+                <li>
+                  <a href="index.html#arco-inicios" class="nav__dropdown-link"
+                    >1. Inicios</a
+                  >
+                </li>
+                <li>
+                  <a href="index.html#arco-olas" class="nav__dropdown-link"
+                    >2. País de las Olas</a
+                  >
+                </li>
+                <li>
+                  <a href="index.html#arco-chunin" class="nav__dropdown-link"
+                    >3. Exámenes Chūnin</a
+                  >
+                </li>
+                <li>
+                  <a
+                    href="index.html#arco-destruccion"
+                    class="nav__dropdown-link"
+                    >4. Destrucción de Konoha</a
+                  >
+                </li>
+                <li>
+                  <a
+                    href="index.html#arco-busqueda-tsunade"
+                    class="nav__dropdown-link"
+                    >5. Búsqueda de Tsunade</a
+                  >
+                </li>
+                <li>
+                  <a
+                    href="index.html#arco-recuperacion-sasuke"
+                    class="nav__dropdown-link"
+                    >6. Recuperación de Sasuke</a
+                  >
+                </li>
+                <li>
+                  <a href="index.html#arco-partida" class="nav__dropdown-link"
+                    >7. Partida</a
+                  >
+                </li>
+              </ul>
+            </li>
+            <li>
+              <a href="index.html#personajes" class="nav__link">Personajes</a>
+            </li>
+            <li><a href="index.html#faq" class="nav__link">FAQ</a></li>
+            <li>
+              <a href="galeria.html" class="nav__link is-active">Galería</a>
+            </li>
+            <li><a href="contacto.html" class="nav__link">Contacto</a></li>
+          </ul>
+        </nav>
+
+        <!-- Acciones del Header -->
+        <div class="header__actions">
+          <button
+            id="theme-switcher"
+            class="theme-btn"
+            aria-label="Cambiar tema"
+          >
+            <svg class="icon-svg" aria-hidden="true">
+              <use href="assets/icons/sprite.svg#moon"></use>
+            </svg>
+          </button>
+          <button
+            id="menu-open"
+            class="menu-toggle"
+            aria-label="Abrir menú de navegación"
+            aria-controls="offcanvas"
+            aria-expanded="false"
+          >
+            <svg class="icon-svg" aria-hidden="true">
+              <use href="assets/icons/sprite.svg#menu"></use>
+            </svg>
+          </button>
+        </div>
+      </div>
+    </header>
+
+    <!-- MENÚ OFF-CANVAS RESPONSIVE (< 1024px) -->
+    <div id="offcanvas-overlay" class="offcanvas-overlay"></div>
+    <div id="offcanvas" class="offcanvas" aria-hidden="true" tabindex="-1">
+      <div class="offcanvas__header">
+        <a href="index.html" class="logo logo--mobile">
+          <img
+            class="logo__img"
+            src="assets/icons/logo-uzumaki-origins.svg"
+            alt="Logotipo Uzumaki Origins"
+            width="48"
+            height="48"
+          />
+          <span class="logo__text">Uzumaki Origins</span>
+        </a>
+        <button
+          id="menu-close"
+          class="offcanvas__close"
+          aria-label="Cerrar menú de navegación"
+        >
+          <svg class="icon-svg" aria-hidden="true">
+            <use href="assets/icons/sprite.svg#x"></use>
+          </svg>
+        </button>
+      </div>
+      <nav class="offcanvas__nav" aria-label="Navegación móvil">
+        <ul class="offcanvas__list">
+          <li><a href="index.html" class="offcanvas__link">Inicio</a></li>
+          <li class="offcanvas__item offcanvas__item--dropdown">
+            <div class="offcanvas__link-wrapper">
+              <a href="index.html#arcos" class="offcanvas__link">Arcos</a>
+              <button
+                class="offcanvas__dropdown-toggle"
+                aria-expanded="false"
+                aria-label="Desplegar arcos"
+              >
+                <svg class="icon-svg" aria-hidden="true">
+                  <use href="assets/icons/sprite.svg#chevron-down"></use>
+                </svg>
+              </button>
+            </div>
+            <ul class="offcanvas__dropdown-menu">
+              <li>
+                <a
+                  href="index.html#arco-inicios"
+                  class="offcanvas__dropdown-link"
+                  >1. Inicios</a
+                >
+              </li>
+              <li>
+                <a href="index.html#arco-olas" class="offcanvas__dropdown-link"
+                  >2. País de las Olas</a
+                >
+              </li>
+              <li>
+                <a
+                  href="index.html#arco-chunin"
+                  class="offcanvas__dropdown-link"
+                  >3. Exámenes Chūnin</a
+                >
+              </li>
+              <li>
+                <a
+                  href="index.html#arco-destruccion"
+                  class="offcanvas__dropdown-link"
+                  >4. Destrucción de Konoha</a
+                >
+              </li>
+              <li>
+                <a
+                  href="index.html#arco-busqueda-tsunade"
+                  class="offcanvas__dropdown-link"
+                  >5. Búsqueda de Tsunade</a
+                >
+              </li>
+              <li>
+                <a
+                  href="index.html#arco-recuperacion-sasuke"
+                  class="offcanvas__dropdown-link"
+                  >6. Recuperación de Sasuke</a
+                >
+              </li>
+              <li>
+                <a
+                  href="index.html#arco-partida"
+                  class="offcanvas__dropdown-link"
+                  >7. Partida</a
+                >
+              </li>
             </ul>
           </li>
-          <li><a href="index.html#personajes" class="nav__link">Personajes</a></li>
-          <li><a href="index.html#faq" class="nav__link">FAQ</a></li>
-          <li><a href="galeria.html" class="nav__link is-active">Galería</a></li>
-          <li><a href="contacto.html" class="nav__link">Contacto</a></li>
+          <li>
+            <a href="index.html#personajes" class="offcanvas__link"
+              >Personajes</a
+            >
+          </li>
+          <li><a href="index.html#faq" class="offcanvas__link">FAQ</a></li>
+          <li>
+            <a href="galeria.html" class="offcanvas__link is-active">Galería</a>
+          </li>
+          <li><a href="contacto.html" class="offcanvas__link">Contacto</a></li>
         </ul>
-      </nav>
 
-      <!-- Acciones del Header -->
-      <div class="header__actions">
-        <button id="theme-switcher" class="theme-btn" aria-label="Cambiar tema">
-          <svg class="icon-svg" aria-hidden="true">
-            <use href="assets/icons/sprite.svg#moon"></use>
-          </svg>
-        </button>
-        <button id="menu-open" class="menu-toggle" aria-label="Abrir menú de navegación" aria-controls="offcanvas" aria-expanded="false">
-          <svg class="icon-svg" aria-hidden="true">
-            <use href="assets/icons/sprite.svg#menu"></use>
-          </svg>
-        </button>
-      </div>
-    </div>
-  </header>
+        <hr class="offcanvas__divider" />
 
-  <!-- MENÚ OFF-CANVAS RESPONSIVE (< 1024px) -->
-  <div id="offcanvas-overlay" class="offcanvas-overlay"></div>
-  <div id="offcanvas" class="offcanvas" aria-hidden="true" tabindex="-1">
-    <div class="offcanvas__header">
-      <a href="index.html" class="logo logo--mobile">
-        <img class="logo__img" src="assets/icons/logo-uzumaki-origins.svg" alt="Logotipo Uzumaki Origins" width="48" height="48">
-        <span class="logo__text">Uzumaki Origins</span>
-      </a>
-      <button id="menu-close" class="offcanvas__close" aria-label="Cerrar menú de navegación">
-        <svg class="icon-svg" aria-hidden="true">
-          <use href="assets/icons/sprite.svg#x"></use>
-        </svg>
-      </button>
-    </div>
-    <nav class="offcanvas__nav" aria-label="Navegación móvil">
-      <ul class="offcanvas__list">
-        <li><a href="index.html" class="offcanvas__link">Inicio</a></li>
-        <li class="offcanvas__item offcanvas__item--dropdown">
-          <div class="offcanvas__link-wrapper">
-            <a href="index.html#arcos" class="offcanvas__link">Arcos</a>
-            <button class="offcanvas__dropdown-toggle" aria-expanded="false" aria-label="Desplegar arcos">
-              <svg class="icon-svg" aria-hidden="true">
-                <use href="assets/icons/sprite.svg#chevron-down"></use>
+        <div class="offcanvas__footer">
+          <h3 class="offcanvas__brand-title">Uzumaki Origins</h3>
+          <div class="offcanvas__socials">
+            <a
+              class="offcanvas__social-link"
+              href="https://www.instagram.com/uzumakiorigins/"
+              target="_blank"
+              rel="noopener"
+              aria-label="Instagram"
+            >
+              <svg class="icon-svg">
+                <use
+                  href="assets/icons/brands-sprite.svg#brand-instagram"
+                ></use>
               </svg>
-            </button>
-          </div>
-          <ul class="offcanvas__dropdown-menu">
-            <li><a href="index.html#arco-inicios" class="offcanvas__dropdown-link">1. Inicios</a></li>
-            <li><a href="index.html#arco-olas" class="offcanvas__dropdown-link">2. País de las Olas</a></li>
-            <li><a href="index.html#arco-chunin" class="offcanvas__dropdown-link">3. Exámenes Chūnin</a></li>
-            <li><a href="index.html#arco-destruccion" class="offcanvas__dropdown-link">4. Destrucción de Konoha</a></li>
-            <li><a href="index.html#arco-busqueda-tsunade" class="offcanvas__dropdown-link">5. Búsqueda de Tsunade</a></li>
-            <li><a href="index.html#arco-recuperacion-sasuke" class="offcanvas__dropdown-link">6. Recuperación de Sasuke</a></li>
-            <li><a href="index.html#arco-partida" class="offcanvas__dropdown-link">7. Partida</a></li>
-          </ul>
-        </li>
-        <li><a href="index.html#personajes" class="offcanvas__link">Personajes</a></li>
-        <li><a href="index.html#faq" class="offcanvas__link">FAQ</a></li>
-        <li><a href="galeria.html" class="offcanvas__link is-active">Galería</a></li>
-        <li><a href="contacto.html" class="offcanvas__link">Contacto</a></li>
-      </ul>
-      
-      <hr class="offcanvas__divider">
-      
-      <div class="offcanvas__footer">
-        <h3 class="offcanvas__brand-title">Uzumaki Origins</h3>
-        <div class="offcanvas__socials">
-          <a class="offcanvas__social-link" href="https://www.instagram.com/uzumakiorigins/" target="_blank" rel="noopener" aria-label="Instagram">
-            <svg class="icon-svg"><use href="assets/icons/brands-sprite.svg#brand-instagram"></use></svg>
-          </a>
-          <a class="offcanvas__social-link" href="https://x.com/UzumakiOrigins" target="_blank" rel="noopener" aria-label="X (Twitter)">
-            <svg class="icon-svg"><use href="assets/icons/brands-sprite.svg#brand-x"></use></svg>
-          </a>
-          <a class="offcanvas__social-link" href="https://www.youtube.com/@UzumakiOrigins" target="_blank" rel="noopener" aria-label="YouTube">
-            <svg class="icon-svg"><use href="assets/icons/brands-sprite.svg#brand-youtube"></use></svg>
-          </a>
-        </div>
-        <p class="offcanvas__legal">© 2026 Uzumaki Origins. Todos los derechos reservados.</p>
-      </div>
-    </nav>
-  </div>
-
-  <main>
-    <section class="section">
-      <div class="container-fluid">
-        <h1 class="section__title">Galería de Momentos Icónicos</h1>
-        
-        <!-- MASONRY GRID (8 imágenes con Art Direction, carga eagerly por normativa) -->
-        <div class="masonry-grid">
-          
-          <!-- Imagen 1 (Ratio 3:4) -->
-          <div class="masonry-item" data-caption="Naruto canaliza el chakra y aura del Zorro de Nueve Colas">
-            <picture>
-              <source type="image/avif" srcset="assets/img/galeria-arco2-naruto-aura-zorro-400w.avif 400w, assets/img/galeria-arco2-naruto-aura-zorro-800w.avif 800w" sizes="(max-width: 600px) 100vw, (max-width: 1024px) 50vw, 33vw">
-              <source type="image/webp" srcset="assets/img/galeria-arco2-naruto-aura-zorro-400w.webp 400w, assets/img/galeria-arco2-naruto-aura-zorro-800w.webp 800w" sizes="(max-width: 600px) 100vw, (max-width: 1024px) 50vw, 33vw">
-              <img class="masonry-img" src="assets/img/galeria-arco2-naruto-aura-zorro-800w.jpg" alt="Naruto liberando el chakra del Kyuubi contra Haku" width="400" height="533" loading="eager" decoding="sync">
-            </picture>
-            <div class="masonry-caption glass-caption">
-              <span class="masonry-text">Aura del Kyuubi - Arco 2</span>
-            </div>
-          </div>
-
-          <!-- Imagen 2 (Ratio 16:9) -->
-          <div class="masonry-item" data-caption="El trágico final de Zabuza y Haku bajo la nieve">
-            <picture>
-              <source type="image/avif" srcset="assets/img/galeria-arco2-zabuza-haku-muerte-400w.avif 400w, assets/img/galeria-arco2-zabuza-haku-muerte-800w.avif 800w" sizes="(max-width: 600px) 100vw, (max-width: 1024px) 50vw, 33vw">
-              <source type="image/webp" srcset="assets/img/galeria-arco2-zabuza-haku-muerte-400w.webp 400w, assets/img/galeria-arco2-zabuza-haku-muerte-800w.webp 800w" sizes="(max-width: 600px) 100vw, (max-width: 1024px) 50vw, 33vw">
-              <img class="masonry-img" src="assets/img/galeria-arco2-zabuza-haku-muerte-800w.jpg" alt="Muerte de Zabuza y Haku bajo la nieve" width="800" height="450" loading="eager" decoding="sync">
-            </picture>
-            <div class="masonry-caption glass-caption">
-              <span class="masonry-text">La Trágica Nieve - Arco 2</span>
-            </div>
-          </div>
-
-          <!-- Imagen 3 (Ratio 3:4) -->
-          <div class="masonry-item" data-caption="Rock Lee se despoja de sus pesadísimas pesas de entrenamiento">
-            <picture>
-              <source type="image/avif" srcset="assets/img/galeria-arco3-rock-lee-quitandose-pesos-400w.avif 400w, assets/img/galeria-arco3-rock-lee-quitandose-pesos-800w.avif 800w" sizes="(max-width: 600px) 100vw, (max-width: 1024px) 50vw, 33vw">
-              <source type="image/webp" srcset="assets/img/galeria-arco3-rock-lee-quitandose-pesos-400w.webp 400w, assets/img/galeria-arco3-rock-lee-quitandose-pesos-800w.webp 800w" sizes="(max-width: 600px) 100vw, (max-width: 1024px) 50vw, 33vw">
-              <img class="masonry-img" src="assets/img/galeria-arco3-rock-lee-quitandose-pesos-800w.jpg" alt="Rock Lee soltando sus pesas de piernas" width="400" height="533" loading="eager" decoding="sync">
-            </picture>
-            <div class="masonry-caption glass-caption">
-              <span class="masonry-text">Pesas de Entrenamiento - Arco 3</span>
-            </div>
-          </div>
-
-          <!-- Imagen 4 (Ratio 1:1) -->
-          <div class="masonry-item" data-caption="El cabezazo definitivo de Naruto para despertar a Gaara">
-            <picture>
-              <source type="image/avif" srcset="assets/img/galeria-arco4-naruto-cabezazo-gaara-400w.avif 400w, assets/img/galeria-arco4-naruto-cabezazo-gaara-800w.avif 800w" sizes="(max-width: 600px) 100vw, (max-width: 1024px) 50vw, 33vw">
-              <source type="image/webp" srcset="assets/img/galeria-arco4-naruto-cabezazo-gaara-400w.webp 400w, assets/img/galeria-arco4-naruto-cabezazo-gaara-800w.webp 800w" sizes="(max-width: 600px) 100vw, (max-width: 1024px) 50vw, 33vw">
-              <img class="masonry-img" src="assets/img/galeria-arco4-naruto-cabezazo-gaara-800w.jpg" alt="Naruto chocando cabezas con Gaara" width="800" height="800" loading="eager" decoding="sync">
-            </picture>
-            <div class="masonry-caption glass-caption">
-              <span class="masonry-text">Cabezazo del Despertar - Arco 4</span>
-            </div>
-          </div>
-
-          <!-- Imagen 5 (Ratio 1:1) -->
-          <div class="masonry-item" data-caption="Itachi sostiene firmemente del cuello a su hermano menor Sasuke">
-            <picture>
-              <source type="image/avif" srcset="assets/img/galeria-arco5-itachi-agarrando-sasuke-400w.avif 400w, assets/img/galeria-arco5-itachi-agarrando-sasuke-800w.avif 800w" sizes="(max-width: 600px) 100vw, (max-width: 1024px) 50vw, 33vw">
-              <source type="image/webp" srcset="assets/img/galeria-arco5-itachi-agarrando-sasuke-400w.webp 400w, assets/img/galeria-arco5-itachi-agarrando-sasuke-800w.webp 800w" sizes="(max-width: 600px) 100vw, (max-width: 1024px) 50vw, 33vw">
-              <img class="masonry-img" src="assets/img/galeria-arco5-itachi-agarrando-sasuke-800w.jpg" alt="Itachi sosteniendo y mirando a Sasuke" width="800" height="800" loading="eager" decoding="sync">
-            </picture>
-            <div class="masonry-caption glass-caption">
-              <span class="masonry-text">Encuentro de Hermanos - Arco 5</span>
-            </div>
-          </div>
-
-          <!-- Imagen 6 (Ratio 16:9) -->
-          <div class="masonry-item" data-caption="El Triple Punto Muerto de los tres Sannin de la hoja invocando sus bestias">
-            <picture>
-              <source type="image/avif" srcset="assets/img/galeria-arco5-triple-punto-muerto-400w.avif 400w, assets/img/galeria-arco5-triple-punto-muerto-800w.avif 800w" sizes="(max-width: 600px) 100vw, (max-width: 1024px) 50vw, 33vw">
-              <source type="image/webp" srcset="assets/img/galeria-arco5-triple-punto-muerto-400w.webp 400w, assets/img/galeria-arco5-triple-punto-muerto-800w.webp 800w" sizes="(max-width: 600px) 100vw, (max-width: 1024px) 50vw, 33vw">
-              <img class="masonry-img" src="assets/img/galeria-arco5-triple-punto-muerto-800w.jpg" alt="Sapos, serpientes y babosas invocadas por los Sannin" width="800" height="450" loading="eager" decoding="sync">
-            </picture>
-            <div class="masonry-caption glass-caption">
-              <span class="masonry-text">Invocación Sannin - Arco 5</span>
-            </div>
-          </div>
-
-          <!-- Imagen 7 (Ratio 3:4) -->
-          <div class="masonry-item" data-caption="Rock Lee borracho ejecutando el estilo del Puño Borracho">
-            <picture>
-              <source type="image/avif" srcset="assets/img/galeria-arco6-rock-lee-borracho-400w.avif 400w, assets/img/galeria-arco6-rock-lee-borracho-800w.avif 800w" sizes="(max-width: 600px) 100vw, (max-width: 1024px) 50vw, 33vw">
-              <source type="image/webp" srcset="assets/img/galeria-arco6-rock-lee-borracho-400w.webp 400w, assets/img/galeria-arco6-rock-lee-borracho-800w.webp 800w" sizes="(max-width: 600px) 100vw, (max-width: 1024px) 50vw, 33vw">
-              <img class="masonry-img" src="assets/img/galeria-arco6-rock-lee-borracho-800w.jpg" alt="Rock Lee peleando mareado" width="400" height="533" loading="eager" decoding="sync">
-            </picture>
-            <div class="masonry-caption glass-caption">
-              <span class="masonry-text">Puño Borracho - Arco 6</span>
-            </div>
-          </div>
-
-          <!-- Imagen 8 (Ratio 16:9) -->
-          <div class="masonry-item" data-caption="Choque colosal entre el Chidori oscuro y el Rasengan en el Valle del Fin">
-            <picture>
-              <source type="image/avif" srcset="assets/img/galeria-arco6-chidori-vs-rasengan-valle-del-fin-400w.avif 400w, assets/img/galeria-arco6-chidori-vs-rasengan-valle-del-fin-800w.avif 800w" sizes="(max-width: 600px) 100vw, (max-width: 1024px) 50vw, 33vw">
-              <source type="image/webp" srcset="assets/img/galeria-arco6-chidori-vs-rasengan-valle-del-fin-400w.webp 400w, assets/img/galeria-arco6-chidori-vs-rasengan-valle-del-fin-800w.webp 800w" sizes="(max-width: 600px) 100vw, (max-width: 1024px) 50vw, 33vw">
-              <img class="masonry-img" src="assets/img/galeria-arco6-chidori-vs-rasengan-valle-del-fin-800w.jpg" alt="Chidori contra Rasengan en el Valle del Fin" width="800" height="450" loading="eager" decoding="sync">
-            </picture>
-            <div class="masonry-caption glass-caption">
-              <span class="masonry-text">Valle del Fin - Arco 6</span>
-            </div>
-          </div>
-
-        </div>
-      </div>
-    </section>
-  </main>
-
-  <!-- FAT FOOTER -->
-  <footer class="footer">
-    <div class="container-fluid">
-      <div class="footer__grid">
-        <!-- Columna Izquierda: Marca y Redes -->
-        <div class="footer__col">
-          <div class="footer__logo">
-            <img class="footer__logo-img" src="assets/icons/logo-uzumaki-origins.svg" alt="Logotipo Uzumaki Origins" width="60" height="60" loading="lazy">
-            <span class="footer__logo-text">Uzumaki Origins</span>
-          </div>
-          <p class="footer__desc">El archivo definitivo para los fanáticos de la Aldea Oculta de la Hoja.</p>
-          <div class="footer__socials">
-            <a class="footer__social-link" href="https://www.instagram.com/uzumakiorigins/" target="_blank" rel="noopener" aria-label="Instagram">
-              <svg class="icon-svg"><use href="assets/icons/brands-sprite.svg#brand-instagram"></use></svg>
             </a>
-            <a class="footer__social-link" href="https://x.com/UzumakiOrigins" target="_blank" rel="noopener" aria-label="X (Twitter)">
-              <svg class="icon-svg"><use href="assets/icons/brands-sprite.svg#brand-x"></use></svg>
+            <a
+              class="offcanvas__social-link"
+              href="https://x.com/UzumakiOrigins"
+              target="_blank"
+              rel="noopener"
+              aria-label="X (Twitter)"
+            >
+              <svg class="icon-svg">
+                <use href="assets/icons/brands-sprite.svg#brand-x"></use>
+              </svg>
             </a>
-            <a class="footer__social-link" href="https://www.youtube.com/@UzumakiOrigins" target="_blank" rel="noopener" aria-label="YouTube">
-              <svg class="icon-svg"><use href="assets/icons/brands-sprite.svg#brand-youtube"></use></svg>
+            <a
+              class="offcanvas__social-link"
+              href="https://www.youtube.com/@UzumakiOrigins"
+              target="_blank"
+              rel="noopener"
+              aria-label="YouTube"
+            >
+              <svg class="icon-svg">
+                <use href="assets/icons/brands-sprite.svg#brand-youtube"></use>
+              </svg>
             </a>
           </div>
+          <p class="offcanvas__legal">
+            © 2026 Uzumaki Origins. Todos los derechos reservados.
+          </p>
         </div>
-
-        <!-- Columna Central: Navegación -->
-        <div class="footer__col">
-          <h3 class="footer__title">Explorar</h3>
-          <ul class="footer__list">
-            <li><a class="footer__link" href="index.html">Inicio</a></li>
-            <li><a class="footer__link" href="index.html#arcos">Arcos de Historia</a></li>
-            <li><a class="footer__link" href="index.html#personajes">Personajes destacados</a></li>
-            <li><a class="footer__link" href="index.html#faq">FAQ</a></li>
-            <li><a class="footer__link" href="galeria.html">Galería de imágenes</a></li>
-          </ul>
-        </div>
-
-        <!-- Columna Derecha: Soporte y Desarrollador -->
-        <div class="footer__col">
-          <h3 class="footer__title">Contacto y Desarrollo</h3>
-          <ul class="footer__list">
-            <li><a class="footer__link" href="contacto.html">Solicitar Misión Shinobi</a></li>
-            <li><a class="footer__link" href="mailto:contacto@uzumakiorigins.com">contacto@uzumakiorigins.com</a></li>
-          </ul>
-          
-          <h4 class="footer__subtitle">Desarrollador</h4>
-          <a class="footer__link-linkedin" href="https://www.linkedin.com/in/tiago-castelo-9640a7324/" target="_blank" rel="noopener">
-            Tiago Castelo
-            <svg class="icon-svg" aria-hidden="true">
-              <use href="assets/icons/brands-sprite.svg#brand-linkedin"></use>
-            </svg>
-          </a>
-        </div>
-      </div>
-
-      <!-- Barra Inferior -->
-      <div class="footer__bottom">
-        <p class="footer__copyright">© 2026 Uzumaki Origins. Todos los derechos reservados.</p>
-        <div class="footer__legal-links">
-          <a class="footer__legal-link" href="#">Política de Privacidad</a>
-          <a class="footer__legal-link" href="#">Términos de Uso</a>
-        </div>
-      </div>
+      </nav>
     </div>
-  </footer>
 
-  <!-- Script Principal -->
-  <script type="module" src="js/main.js"></script>
-</body>
+    <main>
+      <section class="section">
+        <div class="container-fluid">
+          <h1 class="section__title">Galería de Momentos Icónicos</h1>
+
+          <!-- MASONRY GRID (8 imágenes con Art Direction, carga eagerly por normativa) -->
+          <div class="masonry-grid">
+            <!-- Imagen 1 (Ratio 3:4) -->
+            <div
+              class="masonry-item"
+              data-caption="Naruto canaliza el chakra y aura del Zorro de Nueve Colas"
+            >
+              <picture>
+                <source
+                  type="image/avif"
+                  srcset="
+                    assets/img/galeria-arco2-naruto-aura-zorro-400w.avif 400w,
+                    assets/img/galeria-arco2-naruto-aura-zorro-800w.avif 800w
+                  "
+                  sizes="(max-width: 600px) 100vw, (max-width: 1024px) 50vw, 33vw"
+                />
+                <source
+                  type="image/webp"
+                  srcset="
+                    assets/img/galeria-arco2-naruto-aura-zorro-400w.webp 400w,
+                    assets/img/galeria-arco2-naruto-aura-zorro-800w.webp 800w
+                  "
+                  sizes="(max-width: 600px) 100vw, (max-width: 1024px) 50vw, 33vw"
+                />
+                <img
+                  class="masonry-img"
+                  src="assets/img/galeria-arco2-naruto-aura-zorro-800w.jpg"
+                  alt="Naruto liberando el chakra del Kyuubi contra Haku"
+                  width="400"
+                  height="533"
+                  loading="eager"
+                  decoding="sync"
+                />
+              </picture>
+              <div class="masonry-caption glass-caption">
+                <span class="masonry-text">Aura del Kyuubi - Arco 2</span>
+              </div>
+            </div>
+
+            <!-- Imagen 2 (Ratio 16:9) -->
+            <div
+              class="masonry-item"
+              data-caption="El trágico final de Zabuza y Haku bajo la nieve"
+            >
+              <picture>
+                <source
+                  type="image/avif"
+                  srcset="
+                    assets/img/galeria-arco2-zabuza-haku-muerte-400w.avif 400w,
+                    assets/img/galeria-arco2-zabuza-haku-muerte-800w.avif 800w
+                  "
+                  sizes="(max-width: 600px) 100vw, (max-width: 1024px) 50vw, 33vw"
+                />
+                <source
+                  type="image/webp"
+                  srcset="
+                    assets/img/galeria-arco2-zabuza-haku-muerte-400w.webp 400w,
+                    assets/img/galeria-arco2-zabuza-haku-muerte-800w.webp 800w
+                  "
+                  sizes="(max-width: 600px) 100vw, (max-width: 1024px) 50vw, 33vw"
+                />
+                <img
+                  class="masonry-img"
+                  src="assets/img/galeria-arco2-zabuza-haku-muerte-800w.jpg"
+                  alt="Muerte de Zabuza y Haku bajo la nieve"
+                  width="800"
+                  height="450"
+                  loading="eager"
+                  decoding="sync"
+                />
+              </picture>
+              <div class="masonry-caption glass-caption">
+                <span class="masonry-text">La Trágica Nieve - Arco 2</span>
+              </div>
+            </div>
+
+            <!-- Imagen 3 (Ratio 3:4) -->
+            <div
+              class="masonry-item"
+              data-caption="Rock Lee se despoja de sus pesadísimas pesas de entrenamiento"
+            >
+              <picture>
+                <source
+                  type="image/avif"
+                  srcset="
+                    assets/img/galeria-arco3-rock-lee-quitandose-pesos-400w.avif 400w,
+                    assets/img/galeria-arco3-rock-lee-quitandose-pesos-800w.avif 800w
+                  "
+                  sizes="(max-width: 600px) 100vw, (max-width: 1024px) 50vw, 33vw"
+                />
+                <source
+                  type="image/webp"
+                  srcset="
+                    assets/img/galeria-arco3-rock-lee-quitandose-pesos-400w.webp 400w,
+                    assets/img/galeria-arco3-rock-lee-quitandose-pesos-800w.webp 800w
+                  "
+                  sizes="(max-width: 600px) 100vw, (max-width: 1024px) 50vw, 33vw"
+                />
+                <img
+                  class="masonry-img"
+                  src="assets/img/galeria-arco3-rock-lee-quitandose-pesos-800w.jpg"
+                  alt="Rock Lee soltando sus pesas de piernas"
+                  width="400"
+                  height="533"
+                  loading="eager"
+                  decoding="sync"
+                />
+              </picture>
+              <div class="masonry-caption glass-caption">
+                <span class="masonry-text"
+                  >Pesas de Entrenamiento - Arco 3</span
+                >
+              </div>
+            </div>
+
+            <!-- Imagen 4 (Ratio 1:1) -->
+            <div
+              class="masonry-item"
+              data-caption="El cabezazo definitivo de Naruto para despertar a Gaara"
+            >
+              <picture>
+                <source
+                  type="image/avif"
+                  srcset="
+                    assets/img/galeria-arco4-naruto-cabezazo-gaara-400w.avif 400w,
+                    assets/img/galeria-arco4-naruto-cabezazo-gaara-800w.avif 800w
+                  "
+                  sizes="(max-width: 600px) 100vw, (max-width: 1024px) 50vw, 33vw"
+                />
+                <source
+                  type="image/webp"
+                  srcset="
+                    assets/img/galeria-arco4-naruto-cabezazo-gaara-400w.webp 400w,
+                    assets/img/galeria-arco4-naruto-cabezazo-gaara-800w.webp 800w
+                  "
+                  sizes="(max-width: 600px) 100vw, (max-width: 1024px) 50vw, 33vw"
+                />
+                <img
+                  class="masonry-img"
+                  src="assets/img/galeria-arco4-naruto-cabezazo-gaara-800w.jpg"
+                  alt="Naruto chocando cabezas con Gaara"
+                  width="800"
+                  height="800"
+                  loading="eager"
+                  decoding="sync"
+                />
+              </picture>
+              <div class="masonry-caption glass-caption">
+                <span class="masonry-text"
+                  >Cabezazo del Despertar - Arco 4</span
+                >
+              </div>
+            </div>
+
+            <!-- Imagen 5 (Ratio 1:1) -->
+            <div
+              class="masonry-item"
+              data-caption="Itachi sostiene firmemente del cuello a su hermano menor Sasuke"
+            >
+              <picture>
+                <source
+                  type="image/avif"
+                  srcset="
+                    assets/img/galeria-arco5-itachi-agarrando-sasuke-400w.avif 400w,
+                    assets/img/galeria-arco5-itachi-agarrando-sasuke-800w.avif 800w
+                  "
+                  sizes="(max-width: 600px) 100vw, (max-width: 1024px) 50vw, 33vw"
+                />
+                <source
+                  type="image/webp"
+                  srcset="
+                    assets/img/galeria-arco5-itachi-agarrando-sasuke-400w.webp 400w,
+                    assets/img/galeria-arco5-itachi-agarrando-sasuke-800w.webp 800w
+                  "
+                  sizes="(max-width: 600px) 100vw, (max-width: 1024px) 50vw, 33vw"
+                />
+                <img
+                  class="masonry-img"
+                  src="assets/img/galeria-arco5-itachi-agarrando-sasuke-800w.jpg"
+                  alt="Itachi sosteniendo y mirando a Sasuke"
+                  width="800"
+                  height="800"
+                  loading="eager"
+                  decoding="sync"
+                />
+              </picture>
+              <div class="masonry-caption glass-caption">
+                <span class="masonry-text">Encuentro de Hermanos - Arco 5</span>
+              </div>
+            </div>
+
+            <!-- Imagen 6 (Ratio 16:9) -->
+            <div
+              class="masonry-item"
+              data-caption="El Triple Punto Muerto de los tres Sannin de la hoja invocando sus bestias"
+            >
+              <picture>
+                <source
+                  type="image/avif"
+                  srcset="
+                    assets/img/galeria-arco5-triple-punto-muerto-400w.avif 400w,
+                    assets/img/galeria-arco5-triple-punto-muerto-800w.avif 800w
+                  "
+                  sizes="(max-width: 600px) 100vw, (max-width: 1024px) 50vw, 33vw"
+                />
+                <source
+                  type="image/webp"
+                  srcset="
+                    assets/img/galeria-arco5-triple-punto-muerto-400w.webp 400w,
+                    assets/img/galeria-arco5-triple-punto-muerto-800w.webp 800w
+                  "
+                  sizes="(max-width: 600px) 100vw, (max-width: 1024px) 50vw, 33vw"
+                />
+                <img
+                  class="masonry-img"
+                  src="assets/img/galeria-arco5-triple-punto-muerto-800w.jpg"
+                  alt="Sapos, serpientes y babosas invocadas por los Sannin"
+                  width="800"
+                  height="450"
+                  loading="eager"
+                  decoding="sync"
+                />
+              </picture>
+              <div class="masonry-caption glass-caption">
+                <span class="masonry-text">Invocación Sannin - Arco 5</span>
+              </div>
+            </div>
+
+            <!-- Imagen 7 (Ratio 3:4) -->
+            <div
+              class="masonry-item"
+              data-caption="Rock Lee borracho ejecutando el estilo del Puño Borracho"
+            >
+              <picture>
+                <source
+                  type="image/avif"
+                  srcset="
+                    assets/img/galeria-arco6-rock-lee-borracho-400w.avif 400w,
+                    assets/img/galeria-arco6-rock-lee-borracho-800w.avif 800w
+                  "
+                  sizes="(max-width: 600px) 100vw, (max-width: 1024px) 50vw, 33vw"
+                />
+                <source
+                  type="image/webp"
+                  srcset="
+                    assets/img/galeria-arco6-rock-lee-borracho-400w.webp 400w,
+                    assets/img/galeria-arco6-rock-lee-borracho-800w.webp 800w
+                  "
+                  sizes="(max-width: 600px) 100vw, (max-width: 1024px) 50vw, 33vw"
+                />
+                <img
+                  class="masonry-img"
+                  src="assets/img/galeria-arco6-rock-lee-borracho-800w.jpg"
+                  alt="Rock Lee peleando mareado"
+                  width="400"
+                  height="533"
+                  loading="eager"
+                  decoding="sync"
+                />
+              </picture>
+              <div class="masonry-caption glass-caption">
+                <span class="masonry-text">Puño Borracho - Arco 6</span>
+              </div>
+            </div>
+
+            <!-- Imagen 8 (Ratio 16:9) -->
+            <div
+              class="masonry-item"
+              data-caption="Choque colosal entre el Chidori oscuro y el Rasengan en el Valle del Fin"
+            >
+              <picture>
+                <source
+                  type="image/avif"
+                  srcset="
+                    assets/img/galeria-arco6-chidori-vs-rasengan-valle-del-fin-400w.avif 400w,
+                    assets/img/galeria-arco6-chidori-vs-rasengan-valle-del-fin-800w.avif 800w
+                  "
+                  sizes="(max-width: 600px) 100vw, (max-width: 1024px) 50vw, 33vw"
+                />
+                <source
+                  type="image/webp"
+                  srcset="
+                    assets/img/galeria-arco6-chidori-vs-rasengan-valle-del-fin-400w.webp 400w,
+                    assets/img/galeria-arco6-chidori-vs-rasengan-valle-del-fin-800w.webp 800w
+                  "
+                  sizes="(max-width: 600px) 100vw, (max-width: 1024px) 50vw, 33vw"
+                />
+                <img
+                  class="masonry-img"
+                  src="assets/img/galeria-arco6-chidori-vs-rasengan-valle-del-fin-800w.jpg"
+                  alt="Chidori contra Rasengan en el Valle del Fin"
+                  width="800"
+                  height="450"
+                  loading="eager"
+                  decoding="sync"
+                />
+              </picture>
+              <div class="masonry-caption glass-caption">
+                <span class="masonry-text">Valle del Fin - Arco 6</span>
+              </div>
+            </div>
+          </div>
+        </div>
+      </section>
+    </main>
+
+    <!-- FAT FOOTER -->
+    <footer class="footer">
+      <div class="container-fluid">
+        <div class="footer__grid">
+          <!-- Columna Izquierda: Marca y Redes -->
+          <div class="footer__col">
+            <div class="footer__logo">
+              <img
+                class="footer__logo-img"
+                src="assets/icons/logo-uzumaki-origins.svg"
+                alt="Logotipo Uzumaki Origins"
+                width="60"
+                height="60"
+                loading="lazy"
+              />
+              <span class="footer__logo-text">Uzumaki Origins</span>
+            </div>
+            <p class="footer__desc">
+              El archivo definitivo para los fanáticos de la Aldea Oculta de la
+              Hoja.
+            </p>
+            <div class="footer__socials">
+              <a
+                class="footer__social-link"
+                href="https://www.instagram.com/uzumakiorigins/"
+                target="_blank"
+                rel="noopener"
+                aria-label="Instagram"
+              >
+                <svg class="icon-svg">
+                  <use
+                    href="assets/icons/brands-sprite.svg#brand-instagram"
+                  ></use>
+                </svg>
+              </a>
+              <a
+                class="footer__social-link"
+                href="https://x.com/UzumakiOrigins"
+                target="_blank"
+                rel="noopener"
+                aria-label="X (Twitter)"
+              >
+                <svg class="icon-svg">
+                  <use href="assets/icons/brands-sprite.svg#brand-x"></use>
+                </svg>
+              </a>
+              <a
+                class="footer__social-link"
+                href="https://www.youtube.com/@UzumakiOrigins"
+                target="_blank"
+                rel="noopener"
+                aria-label="YouTube"
+              >
+                <svg class="icon-svg">
+                  <use
+                    href="assets/icons/brands-sprite.svg#brand-youtube"
+                  ></use>
+                </svg>
+              </a>
+            </div>
+          </div>
+
+          <!-- Columna Central: Navegación -->
+          <div class="footer__col">
+            <h3 class="footer__title">Explorar</h3>
+            <ul class="footer__list">
+              <li><a class="footer__link" href="index.html">Inicio</a></li>
+              <li>
+                <a class="footer__link" href="index.html#arcos"
+                  >Arcos de Historia</a
+                >
+              </li>
+              <li>
+                <a class="footer__link" href="index.html#personajes"
+                  >Personajes destacados</a
+                >
+              </li>
+              <li><a class="footer__link" href="index.html#faq">FAQ</a></li>
+              <li>
+                <a class="footer__link" href="galeria.html"
+                  >Galería de imágenes</a
+                >
+              </li>
+            </ul>
+          </div>
+
+          <!-- Columna Derecha: Soporte y Desarrollador -->
+          <div class="footer__col">
+            <h3 class="footer__title">Contacto y Desarrollo</h3>
+            <ul class="footer__list">
+              <li>
+                <a class="footer__link" href="contacto.html"
+                  >Solicitar Misión Shinobi</a
+                >
+              </li>
+              <li>
+                <a
+                  class="footer__link"
+                  href="mailto:contacto@uzumakiorigins.com"
+                  >contacto@uzumakiorigins.com</a
+                >
+              </li>
+            </ul>
+
+            <h4 class="footer__subtitle">Desarrollador</h4>
+            <a
+              class="footer__link-linkedin"
+              href="https://www.linkedin.com/in/tiago-castelo-9640a7324/"
+              target="_blank"
+              rel="noopener"
+            >
+              Tiago Castelo
+              <svg class="icon-svg" aria-hidden="true">
+                <use href="assets/icons/brands-sprite.svg#brand-linkedin"></use>
+              </svg>
+            </a>
+          </div>
+        </div>
+
+        <!-- Barra Inferior -->
+        <div class="footer__bottom">
+          <p class="footer__copyright">
+            © 2026 Uzumaki Origins. Todos los derechos reservados.
+          </p>
+          <div class="footer__legal-links">
+            <a class="footer__legal-link" href="#">Política de Privacidad</a>
+            <a class="footer__legal-link" href="#">Términos de Uso</a>
+          </div>
+        </div>
+      </div>
+    </footer>
+
+    <!-- Script Principal -->
+    <script type="module" src="js/main.js"></script>
+  </body>
 </html>

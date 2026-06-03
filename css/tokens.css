@@ -1,19 +1,19 @@
 /* css/tokens.css */
 :root {
   /* Fonts declaration mapping */
-  --font-family-display: 'Oswald', sans-serif;
-  --font-family-body: 'Inter', sans-serif;
+  --font-family-display: "Oswald", sans-serif;
+  --font-family-body: "Inter", sans-serif;
 
   /* Typography Scale */
-  --font-size-xs: 0.75rem;     /* 12px */
-  --font-size-sm: 0.875rem;    /* 14px */
-  --font-size-base: 1rem;      /* 16px */
-  --font-size-md: 1.125rem;    /* 18px */
-  --font-size-lg: 1.25rem;     /* 20px */
-  --font-size-xl: 1.5rem;      /* 24px */
-  --font-size-2xl: 2rem;       /* 32px */
-  --font-size-3xl: 3rem;       /* 48px */
-  --font-size-hero: 4rem;      /* 64px */
+  --font-size-xs: 0.75rem; /* 12px */
+  --font-size-sm: 0.875rem; /* 14px */
+  --font-size-base: 1rem; /* 16px */
+  --font-size-md: 1.125rem; /* 18px */
+  --font-size-lg: 1.25rem; /* 20px */
+  --font-size-xl: 1.5rem; /* 24px */
+  --font-size-2xl: 2rem; /* 32px */
+  --font-size-3xl: 3rem; /* 48px */
+  --font-size-hero: 4rem; /* 64px */
 
   /* Spacing System */
   --spacing-xxs: 0.25rem;
@@ -48,45 +48,45 @@
   --transition-slow: 0.5s cubic-bezier(0.4, 0, 0.2, 1);
 
   /* Global Feedback Colors (Common for both modes) */
-  --color-feedback-success: #27AE60;       /* Ninjutsu Médico */
-  --color-feedback-error: #D32F2F;         /* Kyuubi Red */
-  --color-feedback-info: #00D4FF;          /* Pure Chakra Blue */
+  --color-feedback-success: #27ae60; /* Ninjutsu Médico */
+  --color-feedback-error: #d32f2f; /* Kyuubi Red */
+  --color-feedback-info: #00d4ff; /* Pure Chakra Blue */
 }
 
 /* Light theme values */
 :root {
-  --color-brand-primary: #E05300;
-  --color-brand-secondary: #008CA8;
-  --color-bg-base: #F9F6F0;
-  --color-bg-surface: #EFEAE2;
+  --color-brand-primary: #e05300;
+  --color-brand-secondary: #008ca8;
+  --color-bg-base: #f9f6f0;
+  --color-bg-surface: #efeae2;
   --color-bg-glass-heavy: rgba(239, 234, 226, 0.9);
   --color-bg-glass-light: rgba(239, 234, 226, 0.7);
   --color-border-glass: rgba(224, 83, 0, 0.12);
   --color-border-ui: rgba(0, 0, 0, 0.08);
-  --color-text-primary: #1E1F22;
-  --color-text-secondary: #5F6268;
+  --color-text-primary: #1e1f22;
+  --color-text-secondary: #5f6268;
   --overlay-light: rgba(0, 0, 0, 0.35);
   --overlay-heavy: rgba(0, 0, 0, 0.75);
   --overlay-blackout: rgba(0, 0, 0, 0.85);
-  --color-scrollbar-thumb: #D0C8B8;
-  --color-scrollbar-track: #F9F6F0;
+  --color-scrollbar-thumb: #d0c8b8;
+  --color-scrollbar-track: #f9f6f0;
 }
 
 /* Dark theme active classes */
 .dark-theme {
-  --color-brand-primary: #FF7A00;
-  --color-brand-secondary: #00E5FF;
-  --color-bg-base: #0B0C0E;
-  --color-bg-surface: #1C1D21;
+  --color-brand-primary: #ff7a00;
+  --color-brand-secondary: #00e5ff;
+  --color-bg-base: #0b0c0e;
+  --color-bg-surface: #1c1d21;
   --color-bg-glass-heavy: rgba(28, 29, 33, 0.9);
   --color-bg-glass-light: rgba(28, 29, 33, 0.7);
   --color-border-glass: rgba(255, 122, 0, 0.18);
   --color-border-ui: rgba(255, 255, 255, 0.08);
-  --color-text-primary: #F5F6F8;
-  --color-text-secondary: #9CA3AF;
+  --color-text-primary: #f5f6f8;
+  --color-text-secondary: #9ca3af;
   --overlay-light: rgba(0, 0, 0, 0.65);
   --overlay-heavy: rgba(0, 0, 0, 0.85);
   --overlay-blackout: rgba(0, 0, 0, 0.92);
   --color-scrollbar-thumb: #374151;
-  --color-scrollbar-track: #0B0C0E;
+  --color-scrollbar-track: #0b0c0e;
 }

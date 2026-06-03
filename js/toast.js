@@ -16,10 +16,10 @@ class ToastManager {
    * Si no existe, lo crea y lo añade al <body>.
    */
   initContainer() {
-    this.container = document.querySelector('.toast-container');
+    this.container = document.querySelector(".toast-container");
     if (!this.container) {
-      this.container = document.createElement('div');
-      this.container.className = 'toast-container';
+      this.container = document.createElement("div");
+      this.container.className = "toast-container";
       document.body.appendChild(this.container);
     }
   }
@@ -36,10 +36,10 @@ class ToastManager {
       this.initContainer();
     }
 
-    const toastElement = document.createElement('div');
+    const toastElement = document.createElement("div");
     toastElement.className = `toast toast--${type}`;
-    toastElement.setAttribute('role', 'status');
-    toastElement.setAttribute('aria-live', 'polite');
+    toastElement.setAttribute("role", "status");
+    toastElement.setAttribute("aria-live", "polite");
 
     toastElement.innerHTML = `
       <div class="toast__icon">
@@ -63,11 +63,11 @@ class ToastManager {
 
     // Forzar reflow para activar la transición de entrada CSS
     toastElement.offsetHeight;
-    toastElement.classList.add('is-visible');
+    toastElement.classList.add("is-visible");
 
     // Lógica para cerrar manualmente
-    const closeBtn = toastElement.querySelector('.toast__close');
-    closeBtn.addEventListener('click', () => {
+    const closeBtn = toastElement.querySelector(".toast__close");
+    closeBtn.addEventListener("click", () => {
       this.dismiss(toastElement);
     });
 
@@ -89,10 +89,10 @@ class ToastManager {
       clearTimeout(Number(toastElement.dataset.timeoutId));
     }
 
-    toastElement.classList.remove('is-visible');
-    
+    toastElement.classList.remove("is-visible");
+
     // Esperar a que termine la animación CSS (0.3s) antes de remover el nodo
-    toastElement.addEventListener('transitionend', () => {
+    toastElement.addEventListener("transitionend", () => {
       toastElement.remove();
     });
   }
@@ -105,7 +105,7 @@ class ToastManager {
    */
   queue(type, title, message) {
     const pending = { type, title, message };
-    sessionStorage.setItem('pendingToast', JSON.stringify(pending));
+    sessionStorage.setItem("pendingToast", JSON.stringify(pending));
   }
 
   /**
@@ -113,8 +113,8 @@ class ToastManager {
    * y las dispara en caso afirmativo.
    */
   checkPendingToasts() {
-    document.addEventListener('DOMContentLoaded', () => {
-      const pendingData = sessionStorage.getItem('pendingToast');
+    document.addEventListener("DOMContentLoaded", () => {
+      const pendingData = sessionStorage.getItem("pendingToast");
       if (pendingData) {
         try {
           const { type, title, message } = JSON.parse(pendingData);
@@ -125,7 +125,7 @@ class ToastManager {
         } catch (e) {
           console.error("Error al procesar el toast pendiente", e);
         } finally {
-          sessionStorage.removeItem('pendingToast');
+          sessionStorage.removeItem("pendingToast");
         }
       }
     });
