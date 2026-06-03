@@ -328,56 +328,127 @@ function initCharacterSlider() {
 
   if (!slider) return;
 
-  // 1. Navegación por flechas laterales
+  // 1. Navegación por flechas laterales con loop infinito
   if (prevBtn && nextBtn) {
     prevBtn.addEventListener("click", () => {
-      // Mover el slider aproximadamente una tarjeta y media hacia la izquierda
-      slider.scrollBy({ left: -300, behavior: "smooth" });
+      const isAtStart = slider.scrollLeft <= 5;
+      if (isAtStart) {
+        // Ir al final
+        slider.scrollTo({
+          left: slider.scrollWidth - slider.clientWidth,
+          behavior: "smooth",
+        });
+      } else {
+        // Desplazar a la izquierda
+        slider.scrollBy({ left: -300, behavior: "smooth" });
+      }
     });
 
     nextBtn.addEventListener("click", () => {
-      // Mover el slider aproximadamente una tarjeta y media hacia la derecha
-      slider.scrollBy({ left: 300, behavior: "smooth" });
+      const isAtEnd =
+        slider.scrollLeft + slider.clientWidth >= slider.scrollWidth - 5;
+      if (isAtEnd) {
+        // Ir al inicio
+        slider.scrollTo({ left: 0, behavior: "smooth" });
+      } else {
+        // Desplazar a la derecha
+        slider.scrollBy({ left: 300, behavior: "smooth" });
+      }
     });
   }
 
-  // 2. Expansión de detalles en overlay (Efecto zoom en pantalla completa)
+  // 2. Expansión de detalles en overlay (Efecto zoom en pantalla completa con navegación interna)
   const overlay = document.getElementById("char-expanded-overlay");
   const closeBtn = document.getElementById("char-expanded-close");
-  const detailImg = overlay.querySelector(".char-detail__img");
-  const detailName = overlay.querySelector(".char-detail__name");
-  const detailDesc = overlay.querySelector(".char-detail__desc");
+  const overlayPrevBtn = document.getElementById("char-expanded-prev");
+  const overlayNextBtn = document.getElementById("char-expanded-next");
+  const detailName = overlay
+    ? overlay.querySelector(".char-detail__name")
+    : null;
+  const detailDesc = overlay
+    ? overlay.querySelector(".char-detail__desc")
+    : null;
 
-  if (!overlay || !closeBtn || !detailImg || !detailName || !detailDesc) return;
+  if (!overlay || !closeBtn || !detailName || !detailDesc) return;
 
-  const charCards = slider.querySelectorAll(".char-card");
+  const charCards = Array.from(slider.querySelectorAll(".char-card"));
+  let currentOverlayIndex = -1;
 
-  charCards.forEach((card) => {
-    card.addEventListener("click", () => {
-      const name = card.dataset.name;
-      const desc = card.dataset.desc;
-      // Obtener el srcset e imagen principal de la tarjeta
-      const img = card.querySelector(".char-card__img");
+  const showCharacterDetails = (index) => {
+    if (index < 0 || index >= charCards.length) return;
+    currentOverlayIndex = index;
+    const card = charCards[index];
 
-      detailImg.src = img.src;
-      if (img.srcset) {
-        detailImg.srcset = img.srcset;
-      } else {
-        detailImg.removeAttribute("srcset");
+    const name = card.dataset.name;
+    const desc = card.dataset.desc;
+
+    // Obtener y clonar el elemento picture de la tarjeta para conservar todos los formatos (AVIF/WebP/JPG)
+    const originalPicture = card.querySelector("picture");
+    if (originalPicture) {
+      const clonedPicture = originalPicture.cloneNode(true);
+
+      // Modificar los atributos de sizes de las fuentes clonadas para cargar alta resolución (800w)
+      const sources = clonedPicture.querySelectorAll("source");
+      sources.forEach((source) => {
+        source.setAttribute("sizes", "(max-width: 480px) 100vw, 480px");
+      });
+
+      const clonedImg = clonedPicture.querySelector("img");
+      if (clonedImg) {
+        clonedImg.className = "char-detail__img";
+        clonedImg.setAttribute("sizes", "(max-width: 480px) 100vw, 480px");
+        clonedImg.loading = "eager"; // Forzar carga inmediata al abrir
       }
-      detailImg.alt = img.alt;
 
-      detailName.textContent = name;
-      detailDesc.textContent = desc;
+      // Reemplazar la imagen en el contenedor del modal
+      const imgContainer = overlay.querySelector(".char-detail__img-container");
+      if (imgContainer) {
+        imgContainer.innerHTML = "";
+        imgContainer.appendChild(clonedPicture);
+      }
+    }
 
-      overlay.classList.add("is-visible");
-      document.body.style.overflow = "hidden";
+    detailName.textContent = name;
+    detailDesc.textContent = desc;
+
+    overlay.classList.add("is-visible");
+    document.body.style.overflow = "hidden";
+  };
+
+  charCards.forEach((card, index) => {
+    card.addEventListener("click", () => {
+      showCharacterDetails(index);
     });
   });
+
+  // Navegación dentro del overlay
+  if (overlayPrevBtn) {
+    overlayPrevBtn.addEventListener("click", (e) => {
+      e.stopPropagation();
+      let prevIdx = currentOverlayIndex - 1;
+      if (prevIdx < 0) {
+        prevIdx = charCards.length - 1;
+      }
+      showCharacterDetails(prevIdx);
+    });
+  }
+
+  if (overlayNextBtn) {
+    overlayNextBtn.addEventListener("click", (e) => {
+      e.stopPropagation();
+      let nextIdx = (currentOverlayIndex + 1) % charCards.length;
+      showCharacterDetails(nextIdx);
+    });
+  }
 
   const closeOverlay = () => {
     overlay.classList.remove("is-visible");
     document.body.style.overflow = "";
+    // Limpiar imagen para liberar memoria
+    const imgContainer = overlay.querySelector(".char-detail__img-container");
+    if (imgContainer) {
+      imgContainer.innerHTML = "";
+    }
   };
 
   closeBtn.addEventListener("click", closeOverlay);
@@ -388,8 +459,14 @@ function initCharacterSlider() {
   });
 
   document.addEventListener("keydown", (e) => {
-    if (e.key === "Escape" && overlay.classList.contains("is-visible")) {
+    if (!overlay.classList.contains("is-visible")) return;
+
+    if (e.key === "Escape") {
       closeOverlay();
+    } else if (e.key === "ArrowLeft" && overlayPrevBtn) {
+      overlayPrevBtn.click();
+    } else if (e.key === "ArrowRight" && overlayNextBtn) {
+      overlayNextBtn.click();
     }
   });
 }
