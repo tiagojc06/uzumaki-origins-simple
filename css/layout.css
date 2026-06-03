@@ -485,10 +485,9 @@ section[id] {
 }
 
 .offcanvas__dropdown-menu {
-  max-height: 0;
+  height: 0;
   overflow: hidden;
   background-color: rgba(0, 0, 0, 0.05);
-  transition: max-height var(--transition-normal) ease-out;
 }
 
 .dark-theme .offcanvas__dropdown-menu {
@@ -496,7 +495,13 @@ section[id] {
 }
 
 .offcanvas__dropdown-menu.is-open {
-  max-height: 500px; /* arbitrary height to slide down */
+  height: auto;
+}
+
+.offcanvas__dropdown-list {
+  padding: 0;
+  margin: 0;
+  list-style: none;
 }
 
 .offcanvas__dropdown-link {

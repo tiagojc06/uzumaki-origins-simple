@@ -15,8 +15,9 @@ document.addEventListener("DOMContentLoaded", () => {
   initTheme();
   initScrollAnimations();
 
-  // 2. Menú Off-canvas y Acordeón en Móviles
+  // 2. Menú Off-canvas y Acordeón en Móviles y FAQ
   initMobileMenu();
+  initFaqAccordion();
 
   // 3. Compensación de Scroll para el Header Sticky (Cross-page routing)
   handleScrollAnchors();
@@ -87,18 +88,182 @@ function initMobileMenu() {
     });
   });
 
-  // Comportamiento del Acordeón "Arcos" en el Off-canvas
+  // Comportamiento del Acordeón "Arcos" en el Off-canvas con animación fluida (Web Animations API)
   const dropdownToggle = offcanvas.querySelector(".offcanvas__dropdown-toggle");
   const dropdownMenu = offcanvas.querySelector(".offcanvas__dropdown-menu");
+  const dropdownList = offcanvas.querySelector(".offcanvas__dropdown-list");
 
-  if (dropdownToggle && dropdownMenu) {
+  if (dropdownToggle && dropdownMenu && dropdownList) {
+    let animation = null;
+    let isClosing = false;
+    let isExpanding = false;
+
     dropdownToggle.addEventListener("click", (e) => {
       e.preventDefault();
-      const isOpen = dropdownMenu.classList.toggle("is-open");
-      dropdownToggle.classList.toggle("is-open", isOpen);
-      dropdownToggle.setAttribute("aria-expanded", isOpen ? "true" : "false");
+      dropdownMenu.style.overflow = "hidden";
+
+      const isClosed = !dropdownMenu.classList.contains("is-open");
+
+      if (isClosing || isClosed) {
+        // Abrir dropdown
+        isExpanding = true;
+        isClosing = false;
+
+        const startHeight = isClosing
+          ? `${dropdownMenu.offsetHeight}px`
+          : "0px";
+        const endHeight = `${dropdownList.offsetHeight}px`;
+
+        dropdownMenu.classList.add("is-open");
+        dropdownToggle.classList.add("is-open");
+        dropdownToggle.setAttribute("aria-expanded", "true");
+
+        if (animation) animation.cancel();
+
+        animation = dropdownMenu.animate(
+          {
+            height: [startHeight, endHeight],
+          },
+          {
+            duration: 300,
+            easing: "ease-out",
+          },
+        );
+
+        animation.onfinish = () => {
+          dropdownMenu.style.height = "";
+          dropdownMenu.style.overflow = "";
+          isExpanding = false;
+        };
+        animation.oncancel = () => (isExpanding = false);
+      } else {
+        // Cerrar dropdown
+        isClosing = true;
+        isExpanding = false;
+        dropdownToggle.classList.remove("is-open");
+        dropdownToggle.setAttribute("aria-expanded", "false");
+
+        const startHeight = `${dropdownMenu.offsetHeight}px`;
+        const endHeight = "0px";
+
+        if (animation) animation.cancel();
+
+        animation = dropdownMenu.animate(
+          {
+            height: [startHeight, endHeight],
+          },
+          {
+            duration: 300,
+            easing: "ease-out",
+          },
+        );
+
+        animation.onfinish = () => {
+          dropdownMenu.classList.remove("is-open");
+          dropdownMenu.style.height = "";
+          dropdownMenu.style.overflow = "";
+          isClosing = false;
+        };
+        animation.oncancel = () => (isClosing = false);
+      }
     });
   }
+}
+
+/**
+ * Inicializa la animación suave de los acordeones FAQ (<details> / <summary>).
+ * Previene el salto repentino nativo usando la Web Animations API.
+ */
+function initFaqAccordion() {
+  const accordionItems = document.querySelectorAll(".accordion__item");
+
+  accordionItems.forEach((item) => {
+    const summary = item.querySelector(".accordion__summary");
+    const content = item.querySelector(".accordion__content");
+
+    if (!summary || !content) return;
+
+    let animation = null;
+    let isClosing = false;
+    let isExpanding = false;
+
+    summary.addEventListener("click", (e) => {
+      e.preventDefault();
+      item.style.overflow = "hidden";
+
+      if (isClosing || !item.open) {
+        open();
+      } else if (isExpanding || item.open) {
+        shrink();
+      }
+    });
+
+    function shrink() {
+      isClosing = true;
+      item.classList.remove("is-open");
+
+      const startHeight = `${item.offsetHeight}px`;
+      const endHeight = `${summary.offsetHeight}px`;
+
+      if (animation) {
+        animation.cancel();
+      }
+
+      animation = item.animate(
+        {
+          height: [startHeight, endHeight],
+        },
+        {
+          duration: 300,
+          easing: "ease-out",
+        },
+      );
+
+      animation.onfinish = () => onAnimationFinish(false);
+      animation.oncancel = () => (isClosing = false);
+    }
+
+    function open() {
+      item.style.height = `${item.offsetHeight}px`;
+      item.open = true;
+      item.classList.add("is-open");
+
+      window.requestAnimationFrame(() => expand());
+    }
+
+    function expand() {
+      isExpanding = true;
+
+      const startHeight = `${item.offsetHeight}px`;
+      const endHeight = `${summary.offsetHeight + content.offsetHeight}px`;
+
+      if (animation) {
+        animation.cancel();
+      }
+
+      animation = item.animate(
+        {
+          height: [startHeight, endHeight],
+        },
+        {
+          duration: 300,
+          easing: "ease-out",
+        },
+      );
+
+      animation.onfinish = () => onAnimationFinish(true);
+      animation.oncancel = () => (isExpanding = false);
+    }
+
+    function onAnimationFinish(openState) {
+      item.open = openState;
+      animation = null;
+      isClosing = false;
+      isExpanding = false;
+      item.style.height = "";
+      item.style.overflow = "";
+    }
+  });
 }
 
 /**

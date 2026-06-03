@@ -203,7 +203,8 @@
     box-shadow var(--transition-fast);
 }
 
-.accordion__item[open] {
+.accordion__item[open],
+.accordion__item.is-open {
   border-color: var(--color-border-glass);
   box-shadow: var(--shadow-sm);
 }
@@ -235,7 +236,8 @@
   color: var(--color-text-secondary);
 }
 
-.accordion__item[open] .accordion__icon {
+.accordion__item[open] .accordion__icon,
+.accordion__item.is-open .accordion__icon {
   transform: rotate(180deg);
   color: var(--color-brand-primary);
 }
@@ -253,10 +255,12 @@
   font-size: var(--font-size-base);
   color: var(--color-text-secondary);
   border-top: 1px solid transparent;
+  /* Retain fallback slideDown animation if JS is disabled */
   animation: slideDown var(--transition-normal) ease-out;
 }
 
-.accordion__item[open] .accordion__content {
+.accordion__item[open] .accordion__content,
+.accordion__item.is-open .accordion__content {
   border-top-color: var(--color-border-ui);
 }
 
