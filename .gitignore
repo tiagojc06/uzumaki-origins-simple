@@ -1,0 +1,5 @@
+# Caché, logs y configuración interna del Agente IA (Antigravity)
+.agents/
+
+# Configuración local del editor (VS Code)
+.vscode/

@@ -1,0 +1,16 @@
+/* css/style.css */
+
+/* 1. Design Tokens (CSS Variables) */
+@import url('tokens.css');
+
+/* 2. Layout Structure, Reset and Base styles */
+@import url('layout.css');
+
+/* 3. Reusable UI Components */
+@import url('components.css');
+
+/* 4. Scroll Transitions & Animations */
+@import url('animations.css');
+
+/* 5. Page Specific Overrides & Structures */
+@import url('pages.css');

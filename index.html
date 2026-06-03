@@ -1,0 +1,710 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  
+  <title>Naruto - Uzumaki Origins | Archivo de la Parte 1</title>
+  <meta name="description" content="Explora los orígenes de Naruto Uzumaki. El archivo definitivo sobre la Parte 1 del anime y manga: Arcos de historia, personajes emblemáticos y galería de momentos icónicos.">
+  <meta name="theme-color" content="#FF7A00">
+  
+  <!-- Open Graph / Facebook -->
+  <meta property="og:type" content="website">
+  <meta property="og:title" content="Naruto - Uzumaki Origins | Archivo de la Parte 1">
+  <meta property="og:description" content="Explora los orígenes de Naruto Uzumaki. El archivo definitivo sobre la Parte 1: Arcos de historia, personajes y galería de la Aldea de la Hoja.">
+  <meta property="og:image" content="assets/img/portada-800w.jpg">
+  <meta property="og:url" content="https://uzumakiorigins.com/">
+
+  <!-- Twitter Cards -->
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:title" content="Naruto - Uzumaki Origins | Archivo de la Parte 1">
+  <meta name="twitter:description" content="Explora los orígenes de Naruto Uzumaki. El archivo definitivo sobre la Parte 1.">
+  <meta name="twitter:image" content="assets/img/portada-800w.jpg">
+
+  <!-- Preloads críticos para rendimiento (LCP) -->
+  <link rel="preload" href="assets/fonts/oswald-v57-latin-700.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="preload" href="assets/fonts/inter-v20-latin-regular.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="preload" as="image" href="assets/img/hero-bg-1920w.avif" type="image/avif" media="(min-width: 1024px)">
+  <link rel="preload" as="image" href="assets/img/hero-bg-1024w.avif" type="image/avif" media="(min-width: 768px) and (max-width: 1023px)">
+
+  <!-- Estilos globales -->
+  <link rel="stylesheet" href="css/style.css">
+
+  <!-- Lógica de prevención de FOUC (Flash of Unstyled Content) -->
+  <script>
+    (function() {
+      const savedTheme = localStorage.getItem('theme');
+      const prefersDark = window.matchMedia('(prefers-color-scheme: dark)').matches;
+      if (savedTheme === 'dark' || (!savedTheme && prefersDark)) {
+        document.documentElement.classList.add('dark-theme');
+      } else {
+        document.documentElement.classList.remove('dark-theme');
+      }
+    })();
+  </script>
+</head>
+<body>
+
+  <!-- HEADER STICKY -->
+  <header class="header">
+    <div class="container-fluid header__container">
+      <a href="index.html" class="logo" id="logo-link">
+        <img class="logo__img" src="assets/icons/logo-uzumaki-origins.svg" alt="Logotipo Uzumaki Origins" width="48" height="48" loading="eager">
+        <span class="logo__text">Uzumaki Origins</span>
+      </a>
+
+      <!-- Navegación Escritorio (>= 1024px) -->
+      <nav class="nav" aria-label="Navegación principal">
+        <ul class="nav__list">
+          <li><a href="index.html" class="nav__link is-active">Inicio</a></li>
+          <li class="nav__item nav__item--dropdown">
+            <a href="index.html#arcos" class="nav__link">Arcos</a>
+            <button class="nav__dropdown-toggle" aria-expanded="false" aria-label="Abrir submenú de arcos">
+              <svg class="icon-svg" aria-hidden="true">
+                <use href="assets/icons/sprite.svg#chevron-down"></use>
+              </svg>
+            </button>
+            <ul class="nav__dropdown-menu">
+              <li><a href="index.html#arco-inicios" class="nav__dropdown-link">1. Inicios</a></li>
+              <li><a href="index.html#arco-olas" class="nav__dropdown-link">2. País de las Olas</a></li>
+              <li><a href="index.html#arco-chunin" class="nav__dropdown-link">3. Exámenes Chūnin</a></li>
+              <li><a href="index.html#arco-destruccion" class="nav__dropdown-link">4. Destrucción de Konoha</a></li>
+              <li><a href="index.html#arco-busqueda-tsunade" class="nav__dropdown-link">5. Búsqueda de Tsunade</a></li>
+              <li><a href="index.html#arco-recuperacion-sasuke" class="nav__dropdown-link">6. Recuperación de Sasuke</a></li>
+              <li><a href="index.html#arco-partida" class="nav__dropdown-link">7. Partida</a></li>
+            </ul>
+          </li>
+          <li><a href="index.html#personajes" class="nav__link">Personajes</a></li>
+          <li><a href="index.html#faq" class="nav__link">FAQ</a></li>
+          <li><a href="galeria.html" class="nav__link">Galería</a></li>
+          <li><a href="contacto.html" class="nav__link">Contacto</a></li>
+        </ul>
+      </nav>
+
+      <!-- Acciones del Header -->
+      <div class="header__actions">
+        <button id="theme-switcher" class="theme-btn" aria-label="Cambiar tema">
+          <svg class="icon-svg" aria-hidden="true">
+            <use href="assets/icons/sprite.svg#moon"></use>
+          </svg>
+        </button>
+        <button id="menu-open" class="menu-toggle" aria-label="Abrir menú de navegación" aria-controls="offcanvas" aria-expanded="false">
+          <svg class="icon-svg" aria-hidden="true">
+            <use href="assets/icons/sprite.svg#menu"></use>
+          </svg>
+        </button>
+      </div>
+    </div>
+  </header>
+
+  <!-- MENÚ OFF-CANVAS RESPONSIVE (< 1024px) -->
+  <div id="offcanvas-overlay" class="offcanvas-overlay"></div>
+  <div id="offcanvas" class="offcanvas" aria-hidden="true" tabindex="-1">
+    <div class="offcanvas__header">
+      <a href="index.html" class="logo logo--mobile">
+        <img class="logo__img" src="assets/icons/logo-uzumaki-origins.svg" alt="Logotipo Uzumaki Origins" width="48" height="48">
+        <span class="logo__text">Uzumaki Origins</span>
+      </a>
+      <button id="menu-close" class="offcanvas__close" aria-label="Cerrar menú de navegación">
+        <svg class="icon-svg" aria-hidden="true">
+          <use href="assets/icons/sprite.svg#x"></use>
+        </svg>
+      </button>
+    </div>
+    <nav class="offcanvas__nav" aria-label="Navegación móvil">
+      <ul class="offcanvas__list">
+        <li><a href="index.html" class="offcanvas__link is-active">Inicio</a></li>
+        <li class="offcanvas__item offcanvas__item--dropdown">
+          <div class="offcanvas__link-wrapper">
+            <a href="index.html#arcos" class="offcanvas__link">Arcos</a>
+            <button class="offcanvas__dropdown-toggle" aria-expanded="false" aria-label="Desplegar arcos">
+              <svg class="icon-svg" aria-hidden="true">
+                <use href="assets/icons/sprite.svg#chevron-down"></use>
+              </svg>
+            </button>
+          </div>
+          <ul class="offcanvas__dropdown-menu">
+            <li><a href="index.html#arco-inicios" class="offcanvas__dropdown-link">1. Inicios</a></li>
+            <li><a href="index.html#arco-olas" class="offcanvas__dropdown-link">2. País de las Olas</a></li>
+            <li><a href="index.html#arco-chunin" class="offcanvas__dropdown-link">3. Exámenes Chūnin</a></li>
+            <li><a href="index.html#arco-destruccion" class="offcanvas__dropdown-link">4. Destrucción de Konoha</a></li>
+            <li><a href="index.html#arco-busqueda-tsunade" class="offcanvas__dropdown-link">5. Búsqueda de Tsunade</a></li>
+            <li><a href="index.html#arco-recuperacion-sasuke" class="offcanvas__dropdown-link">6. Recuperación de Sasuke</a></li>
+            <li><a href="index.html#arco-partida" class="offcanvas__dropdown-link">7. Partida</a></li>
+          </ul>
+        </li>
+        <li><a href="index.html#personajes" class="offcanvas__link">Personajes</a></li>
+        <li><a href="index.html#faq" class="offcanvas__link">FAQ</a></li>
+        <li><a href="galeria.html" class="offcanvas__link">Galería</a></li>
+        <li><a href="contacto.html" class="offcanvas__link">Contacto</a></li>
+      </ul>
+      
+      <hr class="offcanvas__divider">
+      
+      <div class="offcanvas__footer">
+        <h3 class="offcanvas__brand-title">Uzumaki Origins</h3>
+        <div class="offcanvas__socials">
+          <a class="offcanvas__social-link" href="https://www.instagram.com/uzumakiorigins/" target="_blank" rel="noopener" aria-label="Instagram">
+            <svg class="icon-svg"><use href="assets/icons/brands-sprite.svg#brand-instagram"></use></svg>
+          </a>
+          <a class="offcanvas__social-link" href="https://x.com/UzumakiOrigins" target="_blank" rel="noopener" aria-label="X (Twitter)">
+            <svg class="icon-svg"><use href="assets/icons/brands-sprite.svg#brand-x"></use></svg>
+          </a>
+          <a class="offcanvas__social-link" href="https://www.youtube.com/@UzumakiOrigins" target="_blank" rel="noopener" aria-label="YouTube">
+            <svg class="icon-svg"><use href="assets/icons/brands-sprite.svg#brand-youtube"></use></svg>
+          </a>
+        </div>
+        <p class="offcanvas__legal">© 2026 Uzumaki Origins. Todos los derechos reservados.</p>
+      </div>
+    </nav>
+  </div>
+
+  <main>
+    <!-- HERO SECTION (Steam & IMDb Style) -->
+    <section class="hero">
+      <!-- Art Direction Background: Oculto en móviles (< 768px) cargando base64 transparente -->
+      <picture class="hero__bg-picture">
+        <source type="image/avif" media="(min-width: 1024px)" srcset="assets/img/hero-bg-1920w.avif">
+        <source type="image/webp" media="(min-width: 1024px)" srcset="assets/img/hero-bg-1920w.webp">
+        <source type="image/jpeg" media="(min-width: 1024px)" srcset="assets/img/hero-bg-1920w.jpg">
+        <source type="image/avif" media="(min-width: 768px)" srcset="assets/img/hero-bg-1024w.avif">
+        <source type="image/webp" media="(min-width: 768px)" srcset="assets/img/hero-bg-1024w.webp">
+        <source type="image/jpeg" media="(min-width: 768px)" srcset="assets/img/hero-bg-1024w.jpg">
+        <!-- 1x1 Transparent Base64 para móviles -->
+        <source type="image/webp" media="(max-width: 767px)" srcset="data:image/webp;base64,UklGRhoAAABXRUJQVlA4TA0AAAAvAAAAEAcQERGIiP4HAA==">
+        <img class="hero__bg-img" src="data:image/webp;base64,UklGRhoAAABXRUJQVlA4TA0AAAAvAAAAEAcQERGIiP4HAA==" alt="" aria-hidden="true" loading="eager" decoding="sync" width="1920" height="1080">
+      </picture>
+      
+      <div class="hero__overlay"></div>
+
+      <div class="container-fluid hero__content">
+        <div class="hero__header">
+          <h1 class="hero__title">NARUTO</h1>
+          <p class="hero__meta">Anime: 2002-2007 • 220 Episodios | Manga: 1999-2004 • 238 Capítulos</p>
+        </div>
+
+        <div class="hero__grid">
+          <!-- Columna Izquierda: Portada (Eager) + Facade Tráiler (IMDb Style) -->
+          <div class="hero__media">
+            <!-- Portada de la serie (Oculta en móviles muy chicos, visible en >= 768px) -->
+            <div class="hero__portada-wrapper">
+              <picture>
+                <source type="image/avif" srcset="assets/img/portada-400w.avif 400w, assets/img/portada-800w.avif 800w, assets/img/portada-1200w.avif 1200w" sizes="(max-width: 768px) 100vw, (max-width: 1024px) 50vw, 33vw">
+                <source type="image/webp" srcset="assets/img/portada-400w.webp 400w, assets/img/portada-800w.webp 800w, assets/img/portada-1200w.webp 1200w" sizes="(max-width: 768px) 100vw, (max-width: 1024px) 50vw, 33vw">
+                <img class="hero__portada" src="assets/img/portada-800w.jpg" alt="Portada oficial de la serie Naruto" loading="eager" decoding="sync" width="280" height="420">
+              </picture>
+            </div>
+
+            <!-- Facade del Trailer (Evita bloqueos de carga inicial) -->
+            <div class="hero__facade" id="trailer-facade" role="button" aria-label="Reproducir tráiler de Naruto" tabindex="0">
+              <picture>
+                <source type="image/avif" srcset="assets/img/trailer-backdrop-800w.avif 800w, assets/img/trailer-backdrop-1200w.avif 1200w" sizes="(max-width: 768px) 100vw, 50vw">
+                <source type="image/webp" srcset="assets/img/trailer-backdrop-800w.webp 800w, assets/img/trailer-backdrop-1200w.webp 1200w" sizes="(max-width: 768px) 100vw, 50vw">
+                <img class="hero__facade-img" src="assets/img/trailer-backdrop-800w.jpg" alt="Miniatura del tráiler de Naruto" width="480" height="270" loading="eager" decoding="sync">
+              </picture>
+              <div class="hero__facade-play">
+                <div class="hero__play-btn">
+                  <svg class="icon-svg" aria-hidden="true">
+                    <use href="assets/icons/sprite.svg#play"></use>
+                  </svg>
+                </div>
+              </div>
+            </div>
+          </div>
+
+          <!-- Columna Derecha: Panel de información (Steam-Style) -->
+          <div class="hero__details">
+            <div class="steam-panel">
+              <ul class="tags-list" style="margin-bottom: var(--spacing-sm);">
+                <li class="tags-list__item">Anime</li>
+                <li class="tags-list__item">Shōnen</li>
+                <li class="tags-list__item">Acción</li>
+                <li class="tags-list__item">Artes marciales</li>
+                <li class="tags-list__item">Aventura</li>
+                <li class="tags-list__item">Comedia</li>
+                <li class="tags-list__item">Fantasía</li>
+              </ul>
+              
+              <p class="hero__synopsis" style="margin-bottom: var(--spacing-md);">
+                Naruto Uzumaki es un ninja hiperactivo y cabeza hueca que vive en Konoha, la Aldea Oculta de la Hoja. Marginado por los aldeanos debido a que lleva sellado en su interior al temible Zorro de Nueve Colas, Naruto lucha por ganarse el respeto de todos y cumplir su gran sueño: convertirse en Hokage, el líder más fuerte de la aldea.
+              </p>
+
+              <dl class="hero__dl">
+                <dt class="hero__dt">Autor</dt>
+                <dd class="hero__dd">Masashi Kishimoto</dd>
+                <dt class="hero__dt">Director</dt>
+                <dd class="hero__dd">Hayato Date</dd>
+                <dt class="hero__dt">Estudio</dt>
+                <dd class="hero__dd">Pierrot</dd>
+                <dt class="hero__dt">Cadena</dt>
+                <dd class="hero__dd">TV Tokyo</dd>
+                <dt class="hero__dt">Música</dt>
+                <dd class="hero__dd">Toshio Masuda</dd>
+                <dt class="hero__dt">Revista</dt>
+                <dd class="hero__dd">Weekly Shōnen Jump (Shūeisha)</dd>
+              </dl>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- TRAILER MODAL (DIALOG) -->
+    <dialog id="trailer-dialog" class="dialog-modal">
+      <div class="dialog-modal__container">
+        <button class="dialog-modal__close" aria-label="Cerrar reproductor">
+          <svg class="icon-svg" aria-hidden="true">
+            <use href="assets/icons/sprite.svg#x"></use>
+          </svg>
+        </button>
+        <!-- Iframe sin src para optimizar carga. Inyectado vía JS al abrir -->
+        <iframe class="dialog-modal__video" src="" title="Tráiler oficial de Naruto" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share" referrerpolicy="strict-origin-when-cross-origin" allowfullscreen></iframe>
+      </div>
+    </dialog>
+
+    <!-- ARCOS DE HISTORIA (Zig-zag horizontal) -->
+    <section id="arcos" class="section">
+      <div class="container-fluid">
+        <h2 class="section__title">Arcos de Historia (Parte 1)</h2>
+        
+        <div class="arcos-list">
+          <!-- Arco 1: Inicios (Easter egg disponible) -->
+          <article id="arco-inicios" class="arco-block anim-fade-left">
+            <div class="arco-block__info">
+              <h3 class="arco-block__title">1. El Comienzo y la Hamaca</h3>
+              <p class="arco-block__desc">
+                Conocemos a Naruto Uzumaki, un huérfano solitario que busca llamar la atención mediante travesuras. Tras suspender el examen de graduación de la academia, Naruto es manipulado por Mizuki para robar el pergamino de los sellos. Al descubrir la verdad y defender a su maestro Iruka, Naruto aprende el Jutsu Clones de Sombra y se gradúa finalmente como ninja, formando el Equipo 7 junto a Sasuke y Sakura bajo la tutoría de Kakashi.
+              </p>
+            </div>
+            <div class="arco-block__media">
+              <div class="arco-block__vignette" title="Triple clic para invocar jutsus de clonación">
+                <picture>
+                  <source type="image/avif" srcset="assets/img/arco1-naruto-hamaca-400w.avif 400w, assets/img/arco1-naruto-hamaca-800w.avif 800w, assets/img/arco1-naruto-hamaca-1200w.avif 1200w" sizes="(max-width: 768px) 100vw, 50vw">
+                  <source type="image/webp" srcset="assets/img/arco1-naruto-hamaca-400w.webp 400w, assets/img/arco1-naruto-hamaca-800w.webp 800w, assets/img/arco1-naruto-hamaca-1200w.webp 1200w" sizes="(max-width: 768px) 100vw, 50vw">
+                  <img class="arco-block__img" src="assets/img/arco1-naruto-hamaca-800w.jpg" alt="Naruto triste sentado en la hamaca de la academia" loading="lazy" decoding="async" width="400" height="300">
+                </picture>
+              </div>
+            </div>
+          </article>
+
+          <!-- Arco 2: País de las Olas -->
+          <article id="arco-olas" class="arco-block anim-fade-right">
+            <div class="arco-block__info">
+              <h3 class="arco-block__title">2. Batalla en el País de las Olas</h3>
+              <p class="arco-block__desc">
+                La primera misión de rango C del Equipo 7 los lleva a escoltar al constructor de puentes Tazuna. La misión escala rápidamente a rango A cuando son emboscados por asesinos de la Aldea del Sonido y el temible Zabuza Momochi, el demonio de la niebla oculta, y su huérfano aprendiz Haku. En el puente inacabado, Sasuke despierta el Sharingan y Naruto libera por primera vez el chakra del Zorro de las Nueve Colas ante la aparente muerte de su rival.
+              </p>
+            </div>
+            <div class="arco-block__media">
+              <div class="arco-block__vignette">
+                <picture>
+                  <source type="image/avif" srcset="assets/img/arco2-zabuza-haku-400w.avif 400w, assets/img/arco2-zabuza-haku-800w.avif 800w, assets/img/arco2-zabuza-haku-1200w.avif 1200w" sizes="(max-width: 768px) 100vw, 50vw">
+                  <source type="image/webp" srcset="assets/img/arco2-zabuza-haku-400w.webp 400w, assets/img/arco2-zabuza-haku-800w.webp 800w, assets/img/arco2-zabuza-haku-1200w.webp 1200w" sizes="(max-width: 768px) 100vw, 50vw">
+                  <img class="arco-block__img" src="assets/img/arco2-zabuza-haku-800w.jpg" alt="Enfrentamiento de Zabuza y Haku contra el Equipo 7" loading="lazy" decoding="async" width="400" height="300">
+                </picture>
+              </div>
+            </div>
+          </article>
+
+          <!-- Arco 3: Exámenes Chunin -->
+          <article id="arco-chunin" class="arco-block anim-fade-left">
+            <div class="arco-block__info">
+              <h3 class="arco-block__title">3. Los Exámenes Chūnin</h3>
+              <p class="arco-block__desc">
+                El Equipo 7 es recomendado para participar en las pruebas de ascenso shinobi. Tras un examen escrito de deducción, ingresan al peligroso Bosque de la Muerte, donde son atacados por Orochimaru, quien marca a Sasuke con el Sello Maldito. Las rondas eliminatorias culminan en combates individuales en la arena de Konoha, destacando el legendario duelo donde Rock Lee se quita las pesas de entrenamiento para romper la defensa de arena de Gaara.
+              </p>
+            </div>
+            <div class="arco-block__media">
+              <div class="arco-block__vignette">
+                <picture>
+                  <source type="image/avif" srcset="assets/img/arco3-rock-lee-pesos-400w.avif 400w, assets/img/arco3-rock-lee-pesos-800w.avif 800w, assets/img/arco3-rock-lee-pesos-1200w.avif 1200w" sizes="(max-width: 768px) 100vw, 50vw">
+                  <source type="image/webp" srcset="assets/img/arco3-rock-lee-pesos-400w.webp 400w, assets/img/arco3-rock-lee-pesos-800w.webp 800w, assets/img/arco3-rock-lee-pesos-1200w.webp 1200w" sizes="(max-width: 768px) 100vw, 50vw">
+                  <img class="arco-block__img" src="assets/img/arco3-rock-lee-pesos-800w.jpg" alt="Rock Lee quitándose las pesas en los exámenes Chunin" loading="lazy" decoding="async" width="400" height="300">
+                </picture>
+              </div>
+            </div>
+          </article>
+
+          <!-- Arco 4: Destrucción de Konoha -->
+          <article id="arco-destruccion" class="arco-block anim-fade-right">
+            <div class="arco-block__info">
+              <h3 class="arco-block__title">4. La Invasión a la Aldea de la Hoja</h3>
+              <p class="arco-block__desc">
+                La fase final de los exámenes es interrumpida por un ataque conjunto de las aldeas de la Arena y el Sonido, planeado por Orochimaru. El tercer Hokage, Hiruzen Sarutobi, se enfrenta a Orochimaru en una barrera shinobi, sacrificando su vida mediante la Parca para sellar los brazos del traidor. Mientras tanto, Naruto persigue a Gaara desatado, invocando a Gamabunta para neutralizar el poder del Shukaku en una batalla colosal.
+              </p>
+            </div>
+            <div class="arco-block__media">
+              <div class="arco-block__vignette">
+                <picture>
+                  <source type="image/avif" srcset="assets/img/arco4-hiruzen-vs-orochimachu-400w.avif 400w, assets/img/arco4-hiruzen-vs-orochimachu-800w.avif 800w, assets/img/arco4-hiruzen-vs-orochimachu-1200w.avif 1200w" sizes="(max-width: 768px) 100vw, 50vw">
+                  <source type="image/webp" srcset="assets/img/arco4-hiruzen-vs-orochimachu-400w.webp 400w, assets/img/arco4-hiruzen-vs-orochimachu-800w.webp 800w, assets/img/arco4-hiruzen-vs-orochimachu-1200w.webp 1200w" sizes="(max-width: 768px) 100vw, 50vw">
+                  <img class="arco-block__img" src="assets/img/arco4-hiruzen-vs-orochimachu-800w.jpg" alt="Combate a muerte entre el tercer Hokage Hiruzen y Orochimaru" loading="lazy" decoding="async" width="400" height="300">
+                </picture>
+              </div>
+            </div>
+          </article>
+
+          <!-- Arco 5: Búsqueda de Tsunade -->
+          <article id="arco-busqueda-tsunade" class="arco-block anim-fade-left">
+            <div class="arco-block__info">
+              <h3 class="arco-block__title">5. La Búsqueda de la Quinta Hokage</h3>
+              <p class="arco-block__desc">
+                Tras la muerte del Hokage, Jiraiya rechaza el puesto y viaja junto a Naruto para buscar a su antigua compañera Tsunade. Durante el trayecto, son localizados por Itachi Uchiha y Kisame Hoshigaki, miembros de Akatsuki, desencadenando un traumático reencuentro con Sasuke. Naruto entrena duramente para dominar el Rasengan, culminando en la épica batalla de los Sannin donde Tsunade acepta su destino y es nombrada Quinta Hokage.
+              </p>
+            </div>
+            <div class="arco-block__media">
+              <div class="arco-block__vignette">
+                <picture>
+                  <source type="image/avif" srcset="assets/img/arco5-itachi-uchiha-400w.avif 400w, assets/img/arco5-itachi-uchiha-800w.avif 800w, assets/img/arco5-itachi-uchiha-1200w.avif 1200w" sizes="(max-width: 768px) 100vw, 50vw">
+                  <source type="image/webp" srcset="assets/img/arco5-itachi-uchiha-400w.webp 400w, assets/img/arco5-itachi-uchiha-800w.webp 800w, assets/img/arco5-itachi-uchiha-1200w.webp 1200w" sizes="(max-width: 768px) 100vw, 50vw">
+                  <img class="arco-block__img" src="assets/img/arco5-itachi-uchiha-800w.jpg" alt="Itachi Uchiha y la organización Akatsuki en la Aldea de la Hoja" loading="lazy" decoding="async" width="400" height="300">
+                </picture>
+              </div>
+            </div>
+          </article>
+
+          <!-- Arco 6: Recuperación de Sasuke -->
+          <article id="arco-recuperacion-sasuke" class="arco-block anim-fade-right">
+            <div class="arco-block__info">
+              <h3 class="arco-block__title">6. La Huida e Intento de Recuperación</h3>
+              <p class="arco-block__desc">
+                Cegado por su debilidad e impotencia, Sasuke decide abandonar Konoha para unirse a Orochimaru en busca de poder. Un equipo de rescate liderado por el recién ascendido Chūnin Shikamaru Nara e integrado por Naruto, Neji, Chōji y Kiba parte a interceptarlo. Tras duras batallas individuales apoyadas a último minuto por los ninjas de la Arena, Naruto alcanza a Sasuke en el Valle del Fin, chocando el Chidori y el Rasengan en un duelo que fracturará su lazo.
+              </p>
+            </div>
+            <div class="arco-block__media">
+              <div class="arco-block__vignette">
+                <picture>
+                  <source type="image/avif" srcset="assets/img/arco6-equipo-de-recuperacion-de-sasuke-400w.avif 400w, assets/img/arco6-equipo-de-recuperacion-de-sasuke-800w.avif 800w, assets/img/arco6-equipo-de-recuperacion-de-sasuke-1200w.avif 1200w" sizes="(max-width: 768px) 100vw, 50vw">
+                  <source type="image/webp" srcset="assets/img/arco6-equipo-de-recuperacion-de-sasuke-400w.webp 400w, assets/img/arco6-equipo-de-recuperacion-de-sasuke-800w.webp 800w, assets/img/arco6-equipo-de-recuperacion-de-sasuke-1200w.webp 1200w" sizes="(max-width: 768px) 100vw, 50vw">
+                  <img class="arco-block__img" src="assets/img/arco6-equipo-de-recuperacion-de-sasuke-800w.jpg" alt="El equipo shinobi reunido para la misión de rescate de Sasuke" loading="lazy" decoding="async" width="400" height="300">
+                </picture>
+              </div>
+            </div>
+          </article>
+
+          <!-- Arco 7: Partida -->
+          <article id="arco-partida" class="arco-block anim-fade-left">
+            <div class="arco-block__info">
+              <h3 class="arco-block__title">7. La Partida de la Aldea</h3>
+              <p class="arco-block__desc">
+                Tras fracasar en el Valle del Fin, Naruto se recupera en el hospital. Jiraiya le propone marcharse juntos de la aldea durante dos años y medio para entrenar y prepararse ante la inminente amenaza de Akatsuki en el futuro. Naruto acepta con determinación, despidiéndose de Sakura y de sus amigos con la promesa de regresar más fuerte y traer a Sasuke de vuelta a casa, cerrando el primer gran capítulo de su historia.
+              </p>
+            </div>
+            <div class="arco-block__media">
+              <div class="arco-block__vignette">
+                <picture>
+                  <source type="image/avif" srcset="assets/img/arco7-naruto-partida-400w.avif 400w, assets/img/arco7-naruto-partida-800w.avif 800w, assets/img/arco7-naruto-partida-1200w.avif 1200w" sizes="(max-width: 768px) 100vw, 50vw">
+                  <source type="image/webp" srcset="assets/img/arco7-naruto-partida-400w.webp 400w, assets/img/arco7-naruto-partida-800w.webp 800w, assets/img/arco7-naruto-partida-1200w.webp 1200w" sizes="(max-width: 768px) 100vw, 50vw">
+                  <img class="arco-block__img" src="assets/img/arco7-naruto-partida-800w.jpg" alt="Naruto marchándose con Jiraiya al atardecer para entrenar" loading="lazy" decoding="async" width="400" height="300">
+                </picture>
+              </div>
+            </div>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <!-- PERSONAJES (Carrusel interactivo expandible) -->
+    <section id="personajes" class="section section--alt">
+      <div class="container-fluid">
+        <h2 class="section__title">Personajes Destacados</h2>
+        
+        <div class="slider-container">
+          <button id="slider-prev" class="slider-arrow slider-arrow--prev" aria-label="Desplazar personajes a la izquierda">
+            <svg class="icon-svg" aria-hidden="true">
+              <use href="assets/icons/sprite.svg#chevron-left"></use>
+            </svg>
+          </button>
+          
+          <div id="char-slider" class="slider">
+            <!-- 1. Naruto -->
+            <article class="char-card" data-name="Naruto Uzumaki" data-desc="Un joven ninja de la Aldea de la Hoja que alberga en su interior al temible Zorro de Nueve Colas. Su gran sueño es convertirse en el Hokage más fuerte de todos los tiempos.">
+              <picture>
+                <source type="image/avif" srcset="assets/img/personaje-naruto-400w.avif 400w, assets/img/personaje-naruto-800w.avif 800w" sizes="240px">
+                <source type="image/webp" srcset="assets/img/personaje-naruto-400w.webp 400w, assets/img/personaje-naruto-800w.webp 800w" sizes="240px">
+                <img class="char-card__img" src="assets/img/personaje-naruto-400w.jpg" alt="Naruto Uzumaki" loading="lazy" width="240" height="320">
+              </picture>
+              <div class="char-card__caption glass-caption">
+                <h3 class="char-card__title">Naruto Uzumaki</h3>
+              </div>
+            </article>
+
+            <!-- 2. Sasuke -->
+            <article class="char-card" data-name="Sasuke Uchiha" data-desc="El último superviviente del clan Uchiha de Konoha. Busca venganza contra su hermano Itachi, lo que lo lleva a perseguir el poder de Orochimaru a toda costa.">
+              <picture>
+                <source type="image/avif" srcset="assets/img/personaje-sasuke-400w.avif 400w, assets/img/personaje-sasuke-800w.avif 800w" sizes="240px">
+                <source type="image/webp" srcset="assets/img/personaje-sasuke-400w.webp 400w, assets/img/personaje-sasuke-800w.webp 800w" sizes="240px">
+                <img class="char-card__img" src="assets/img/personaje-sasuke-400w.jpg" alt="Sasuke Uchiha" loading="lazy" width="240" height="320">
+              </picture>
+              <div class="char-card__caption glass-caption">
+                <h3 class="char-card__title">Sasuke Uchiha</h3>
+              </div>
+            </article>
+
+            <!-- 3. Sakura -->
+            <article class="char-card" data-name="Sakura Haruno" data-desc="Kunoichi del Equipo 7. Destaca por su inteligencia y excelente control de chakra. Tiene sentimientos profundos por Sasuke y una gran determinación por mejorar.">
+              <picture>
+                <source type="image/avif" srcset="assets/img/personaje-sakura-400w.avif 400w, assets/img/personaje-sakura-800w.avif 800w" sizes="240px">
+                <source type="image/webp" srcset="assets/img/personaje-sakura-400w.webp 400w, assets/img/personaje-sakura-800w.webp 800w" sizes="240px">
+                <img class="char-card__img" src="assets/img/personaje-sakura-400w.jpg" alt="Sakura Haruno" loading="lazy" width="240" height="320">
+              </picture>
+              <div class="char-card__caption glass-caption">
+                <h3 class="char-card__title">Sakura Haruno</h3>
+              </div>
+            </article>
+
+            <!-- 4. Kakashi -->
+            <article class="char-card" data-name="Kakashi Hatake" data-desc="El 'Ninja que Copia', líder y mentor del Equipo 7. Legendario Jōnin famoso por su ojo Sharingan y por poseer un arsenal de más de mil jutsus copiados.">
+              <picture>
+                <source type="image/avif" srcset="assets/img/personaje-kakashi-400w.avif 400w, assets/img/personaje-kakashi-800w.avif 800w" sizes="240px">
+                <source type="image/webp" srcset="assets/img/personaje-kakashi-400w.webp 400w, assets/img/personaje-kakashi-800w.webp 800w" sizes="240px">
+                <img class="char-card__img" src="assets/img/personaje-kakashi-400w.jpg" alt="Kakashi Hatake" loading="lazy" width="240" height="320">
+              </picture>
+              <div class="char-card__caption glass-caption">
+                <h3 class="char-card__title">Kakashi Hatake</h3>
+              </div>
+            </article>
+
+            <!-- 5. Jiraiya -->
+            <article class="char-card" data-name="Jiraiya" data-desc="Uno de los tres legendarios Sannin de Konoha. Ermitaño y escritor de novelas que entrena a Naruto enseñándole a invocar sapos y a canalizar el Rasengan.">
+              <picture>
+                <source type="image/avif" srcset="assets/img/personaje-jiraiya-400w.avif 400w, assets/img/personaje-jiraiya-800w.avif 800w" sizes="240px">
+                <source type="image/webp" srcset="assets/img/personaje-jiraiya-400w.webp 400w, assets/img/personaje-jiraiya-800w.webp 800w" sizes="240px">
+                <img class="char-card__img" src="assets/img/personaje-jiraiya-400w.jpg" alt="Jiraiya" loading="lazy" width="240" height="320">
+              </picture>
+              <div class="char-card__caption glass-caption">
+                <h3 class="char-card__title">Jiraiya</h3>
+              </div>
+            </article>
+
+            <!-- 6. Tsunade -->
+            <article class="char-card" data-name="Tsunade" data-desc="Prodigio médico de los Sannin y nieta del Primer Hokage. Posee fuerza monstruosa y habilidades de curación sin igual. Asume el puesto de Quinta Hokage.">
+              <picture>
+                <source type="image/avif" srcset="assets/img/personaje-tsunade-400w.avif 400w, assets/img/personaje-tsunade-800w.avif 800w" sizes="240px">
+                <source type="image/webp" srcset="assets/img/personaje-tsunade-400w.webp 400w, assets/img/personaje-tsunade-800w.webp 800w" sizes="240px">
+                <img class="char-card__img" src="assets/img/personaje-tsunade-400w.jpg" alt="Tsunade" loading="lazy" width="240" height="320">
+              </picture>
+              <div class="char-card__caption glass-caption">
+                <h3 class="char-card__title">Tsunade</h3>
+              </div>
+            </article>
+
+            <!-- 7. Shikamaru -->
+            <article class="char-card" data-name="Shikamaru Nara" data-desc="Ninja de ingenio extraordinario con un IQ superior a 200. Especializado en jutsus de control de sombra, es el primer genin promovido a Chūnin.">
+              <picture>
+                <source type="image/avif" srcset="assets/img/personaje-shikamaru-400w.avif 400w, assets/img/personaje-shikamaru-800w.avif 800w" sizes="240px">
+                <source type="image/webp" srcset="assets/img/personaje-shikamaru-400w.webp 400w, assets/img/personaje-shikamaru-800w.webp 800w" sizes="240px">
+                <img class="char-card__img" src="assets/img/personaje-shikamaru-400w.jpg" alt="Shikamaru Nara" loading="lazy" width="240" height="320">
+              </picture>
+              <div class="char-card__caption glass-caption">
+                <h3 class="char-card__title">Shikamaru Nara</h3>
+              </div>
+            </article>
+
+            <!-- 8. Neji -->
+            <article class="char-card" data-name="Neji Hyūga" data-desc="El genio de la familia secundaria Hyūga. Maestro del Byakugan y del Puño Suave. Vive atado a un destino trágico hasta que Naruto le muestra el poder de cambiar.">
+              <picture>
+                <source type="image/avif" srcset="assets/img/personaje-neji-400w.avif 400w, assets/img/personaje-neji-800w.avif 800w" sizes="240px">
+                <source type="image/webp" srcset="assets/img/personaje-neji-400w.webp 400w, assets/img/personaje-neji-800w.webp 800w" sizes="240px">
+                <img class="char-card__img" src="assets/img/personaje-neji-400w.jpg" alt="Neji Hyūga" loading="lazy" width="240" height="320">
+              </picture>
+              <div class="char-card__caption glass-caption">
+                <h3 class="char-card__title">Neji Hyūga</h3>
+              </div>
+            </article>
+
+            <!-- 9. Rock Lee -->
+            <article class="char-card" data-name="Rock Lee" data-desc="Un shinobi incapaz de usar ninjutsu o genjutsu que sueña con ser un gran ninja usando solo taijutsu. Entrena ferozmente y puede abrir las Puertas Internas.">
+              <picture>
+                <source type="image/avif" srcset="assets/img/personaje-rock-lee-400w.avif 400w, assets/img/personaje-rock-lee-800w.avif 800w" sizes="240px">
+                <source type="image/webp" srcset="assets/img/personaje-rock-lee-400w.webp 400w, assets/img/personaje-rock-lee-800w.webp 800w" sizes="240px">
+                <img class="char-card__img" src="assets/img/personaje-rock-lee-400w.jpg" alt="Rock Lee" loading="lazy" width="240" height="320">
+              </picture>
+              <div class="char-card__caption glass-caption">
+                <h3 class="char-card__title">Rock Lee</h3>
+              </div>
+            </article>
+
+            <!-- 10. Gaara -->
+            <article class="char-card" data-name="Gaara" data-desc="El jinchūriki de una sola cola, Shukaku, de la Aldea de la Arena. Una infancia llena de desprecio lo vuelve sádico, hasta que Naruto lo ayuda a redimirse.">
+              <picture>
+                <source type="image/avif" srcset="assets/img/personaje-gaara-400w.avif 400w, assets/img/personaje-gaara-800w.avif 800w" sizes="240px">
+                <source type="image/webp" srcset="assets/img/personaje-gaara-400w.webp 400w, assets/img/personaje-gaara-800w.webp 800w" sizes="240px">
+                <img class="char-card__img" src="assets/img/personaje-gaara-400w.jpg" alt="Gaara" loading="lazy" width="240" height="320">
+              </picture>
+              <div class="char-card__caption glass-caption">
+                <h3 class="char-card__title">Gaara</h3>
+              </div>
+            </article>
+
+            <!-- 11. Itachi -->
+            <article class="char-card" data-name="Itachi Uchiha" data-desc="Prodigio del clan Uchiha y hermano de Sasuke. Masacró a su propio clan en una sola noche y huyó de Konoha, uniéndose a la misteriosa organización Akatsuki.">
+              <picture>
+                <source type="image/avif" srcset="assets/img/personaje-itachi-400w.avif 400w, assets/img/personaje-itachi-800w.avif 800w" sizes="240px">
+                <source type="image/webp" srcset="assets/img/personaje-itachi-400w.webp 400w, assets/img/personaje-itachi-800w.webp 800w" sizes="240px">
+                <img class="char-card__img" src="assets/img/personaje-itachi-400w.jpg" alt="Itachi Uchiha" loading="lazy" width="240" height="320">
+              </picture>
+              <div class="char-card__caption glass-caption">
+                <h3 class="char-card__title">Itachi Uchiha</h3>
+              </div>
+            </article>
+
+            <!-- 12. Orochimaru -->
+            <article class="char-card" data-name="Orochimaru" data-desc="Antiguo miembro de los Sannin de Konoha y líder de la Aldea del Sonido. Obsesionado con el conocimiento de todos los jutsus y la obtención de la inmortalidad.">
+              <picture>
+                <source type="image/avif" srcset="assets/img/personaje-orochimaru-400w.avif 400w, assets/img/personaje-orochimaru-800w.avif 800w" sizes="240px">
+                <source type="image/webp" srcset="assets/img/personaje-orochimaru-400w.webp 400w, assets/img/personaje-orochimaru-800w.webp 800w" sizes="240px">
+                <img class="char-card__img" src="assets/img/personaje-orochimaru-400w.jpg" alt="Orochimaru" loading="lazy" width="240" height="320">
+              </picture>
+              <div class="char-card__caption glass-caption">
+                <h3 class="char-card__title">Orochimaru</h3>
+              </div>
+            </article>
+          </div>
+          
+          <button id="slider-next" class="slider-arrow slider-arrow--next" aria-label="Desplazar personajes a la derecha">
+            <svg class="icon-svg" aria-hidden="true">
+              <use href="assets/icons/sprite.svg#chevron-right"></use>
+            </svg>
+          </button>
+        </div>
+      </div>
+    </section>
+
+    <!-- CHAR EXPANDED OVERLAY -->
+    <div id="char-expanded-overlay" class="char-expanded-overlay" role="dialog" aria-modal="true" aria-label="Detalles de personaje ampliado">
+      <div class="char-detail">
+        <button id="char-expanded-close" class="char-detail__close" aria-label="Cerrar detalles">
+          <svg class="icon-svg" aria-hidden="true">
+            <use href="assets/icons/sprite.svg#x"></use>
+          </svg>
+        </button>
+        <div class="char-detail__img-container">
+          <img class="char-detail__img" src="" alt="">
+        </div>
+        <div class="char-detail__info glass-caption">
+          <h3 class="char-detail__name"></h3>
+          <p class="char-detail__desc"></p>
+        </div>
+      </div>
+    </div>
+
+    <!-- PREGUNTAS FRECUENTES (Acordeón Details/Summary) -->
+    <section id="faq" class="section">
+      <div class="container-fluid">
+        <h2 class="section__title">Preguntas Frecuentes</h2>
+        
+        <div class="accordion">
+          <details class="accordion__item">
+            <summary class="accordion__summary">
+              ¿Qué es el Chakra?
+              <svg class="icon-svg accordion__icon" aria-hidden="true">
+                <use href="assets/icons/sprite.svg#chevron-down"></use>
+              </svg>
+            </summary>
+            <div class="accordion__content">
+              <p>El chakra es la energía básica y fundamental necesaria para que los ninjas realicen la gran mayoría de sus jutsus. Se compone mediante la mezcla de dos energías: la energía física (reunida de todas las células del cuerpo) y la energía espiritual (acumulada mediante el entrenamiento mental y la experiencia).</p>
+            </div>
+          </details>
+
+          <details class="accordion__item">
+            <summary class="accordion__summary">
+              ¿Cuál es la diferencia entre un Genin y un Jōnin?
+              <svg class="icon-svg accordion__icon" aria-hidden="true">
+                <use href="assets/icons/sprite.svg#chevron-down"></use>
+              </svg>
+            </summary>
+            <div class="accordion__content">
+              <p>Los shinobis están divididos en diferentes rangos de jerarquía militar:
+                <br>• <strong>Genin</strong>: Ninja de nivel básico o principiante. Realizan misiones simples de rango D y C.
+                <br>• <strong>Chūnin</strong>: Ninjas de nivel medio aptos para liderar escuadrones.
+                <br>• <strong>Jōnin</strong>: Elite militar de gran poder, capaces de realizar misiones de riesgo extremo (rango A y S) y actuar como mentores de nuevos equipos.
+              </p>
+            </div>
+          </details>
+
+          <details class="accordion__item">
+            <summary class="accordion__summary">
+              ¿Qué son los Exámenes Chūnin?
+              <svg class="icon-svg accordion__icon" aria-hidden="true">
+                <use href="assets/icons/sprite.svg#chevron-down"></use>
+              </svg>
+            </summary>
+            <div class="accordion__content">
+              <p>Son pruebas rigurosas y competitivas celebradas dos veces al año donde los Genin de varias aldeas aliadas se enfrentan para demostrar sus capacidades tácticas, de supervivencia y de combate. Quienes superan todas las fases y demuestran capacidad de liderazgo son promovidos al rango de Chūnin.</p>
+            </div>
+          </details>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <!-- FAT FOOTER -->
+  <footer class="footer">
+    <div class="container-fluid">
+      <div class="footer__grid">
+        <!-- Columna Izquierda: Marca y Redes -->
+        <div class="footer__col">
+          <div class="footer__logo">
+            <img class="footer__logo-img" src="assets/icons/logo-uzumaki-origins.svg" alt="Logotipo Uzumaki Origins" width="60" height="60" loading="lazy">
+            <span class="footer__logo-text">Uzumaki Origins</span>
+          </div>
+          <p class="footer__desc">El archivo definitivo para los fanáticos de la Aldea Oculta de la Hoja.</p>
+          <div class="footer__socials">
+            <a class="footer__social-link" href="https://www.instagram.com/uzumakiorigins/" target="_blank" rel="noopener" aria-label="Instagram">
+              <svg class="icon-svg"><use href="assets/icons/brands-sprite.svg#brand-instagram"></use></svg>
+            </a>
+            <a class="footer__social-link" href="https://x.com/UzumakiOrigins" target="_blank" rel="noopener" aria-label="X (Twitter)">
+              <svg class="icon-svg"><use href="assets/icons/brands-sprite.svg#brand-x"></use></svg>
+            </a>
+            <a class="footer__social-link" href="https://www.youtube.com/@UzumakiOrigins" target="_blank" rel="noopener" aria-label="YouTube">
+              <svg class="icon-svg"><use href="assets/icons/brands-sprite.svg#brand-youtube"></use></svg>
+            </a>
+          </div>
+        </div>
+
+        <!-- Columna Central: Navegación -->
+        <div class="footer__col">
+          <h3 class="footer__title">Explorar</h3>
+          <ul class="footer__list">
+            <li><a class="footer__link" href="index.html">Inicio</a></li>
+            <li><a class="footer__link" href="index.html#arcos">Arcos de Historia</a></li>
+            <li><a class="footer__link" href="index.html#personajes">Personajes destacados</a></li>
+            <li><a class="footer__link" href="index.html#faq">FAQ</a></li>
+            <li><a class="footer__link" href="galeria.html">Galería de imágenes</a></li>
+          </ul>
+        </div>
+
+        <!-- Columna Derecha: Soporte y Desarrollador -->
+        <div class="footer__col">
+          <h3 class="footer__title">Contacto y Desarrollo</h3>
+          <ul class="footer__list">
+            <li><a class="footer__link" href="contacto.html">Solicitar Misión Shinobi</a></li>
+            <li><a class="footer__link" href="mailto:contacto@uzumakiorigins.com">contacto@uzumakiorigins.com</a></li>
+          </ul>
+          
+          <h4 class="footer__subtitle">Desarrollador</h4>
+          <a class="footer__link-linkedin" href="https://www.linkedin.com/in/tiago-castelo-9640a7324/" target="_blank" rel="noopener">
+            Tiago Castelo
+            <svg class="icon-svg" aria-hidden="true">
+              <use href="assets/icons/brands-sprite.svg#brand-linkedin"></use>
+            </svg>
+          </a>
+        </div>
+      </div>
+
+      <!-- Barra Inferior -->
+      <div class="footer__bottom">
+        <p class="footer__copyright">© 2026 Uzumaki Origins. Todos los derechos reservados.</p>
+        <div class="footer__legal-links">
+          <a class="footer__legal-link" href="#">Política de Privacidad</a>
+          <a class="footer__legal-link" href="#">Términos de Uso</a>
+        </div>
+      </div>
+    </div>
+  </footer>
+
+  <!-- Script Principal -->
+  <script type="module" src="js/main.js"></script>
+</body>
+</html>
