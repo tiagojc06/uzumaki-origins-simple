@@ -62,13 +62,13 @@ function initMobileMenu() {
   const openMenu = () => {
     offcanvas.classList.add("is-open");
     overlay.classList.add("is-visible");
-    document.body.style.overflow = "hidden";
+    blockScroll();
   };
 
   const closeMenu = () => {
     offcanvas.classList.remove("is-open");
     overlay.classList.remove("is-visible");
-    document.body.style.overflow = "";
+    unblockScroll();
   };
 
   openBtn.addEventListener("click", openMenu);
@@ -412,7 +412,7 @@ function initCharacterSlider() {
     detailDesc.textContent = desc;
 
     overlay.classList.add("is-visible");
-    document.body.style.overflow = "hidden";
+    blockScroll();
   };
 
   charCards.forEach((card, index) => {
@@ -443,7 +443,7 @@ function initCharacterSlider() {
 
   const closeOverlay = () => {
     overlay.classList.remove("is-visible");
-    document.body.style.overflow = "";
+    unblockScroll();
     // Limpiar imagen para liberar memoria
     const imgContainer = overlay.querySelector(".char-detail__img-container");
     if (imgContainer) {
@@ -498,14 +498,14 @@ function initTrailerVideo() {
     iframe.src =
       "https://www.youtube.com/embed/GcgDuB6ShyY?autoplay=1&rel=0&modestbranding=1";
     dialog.showModal();
-    document.body.style.overflow = "hidden";
+    blockScroll();
   });
 
   const closeTrailer = () => {
     dialog.close();
     // Limpieza de audio: remover el src del iframe interrumpe la transmisión instantáneamente
     iframe.src = "";
-    document.body.style.overflow = "";
+    unblockScroll();
   };
 
   closeBtn.addEventListener("click", closeTrailer);
@@ -513,7 +513,7 @@ function initTrailerVideo() {
   // Detener el video si se presiona la tecla ESC o se hace clic en el backdrop
   dialog.addEventListener("close", () => {
     iframe.src = "";
-    document.body.style.overflow = "";
+    unblockScroll();
   });
 
   dialog.addEventListener("click", (e) => {
@@ -600,4 +600,32 @@ function initKageBunshinEasterEgg() {
       cloneRight.remove();
     }, 2000);
   };
+}
+
+/**
+ * Bloquea el scroll del cuerpo y añade padding para evitar el layout shift.
+ */
+function blockScroll() {
+  const scrollbarWidth =
+    window.innerWidth - document.documentElement.clientWidth;
+  if (scrollbarWidth > 0) {
+    document.body.style.paddingRight = `${scrollbarWidth}px`;
+    const header = document.querySelector(".header");
+    if (header) {
+      header.style.paddingRight = `${scrollbarWidth}px`;
+    }
+  }
+  document.body.style.overflow = "hidden";
+}
+
+/**
+ * Libera el scroll del cuerpo y limpia el padding.
+ */
+function unblockScroll() {
+  document.body.style.overflow = "";
+  document.body.style.paddingRight = "";
+  const header = document.querySelector(".header");
+  if (header) {
+    header.style.paddingRight = "";
+  }
 }

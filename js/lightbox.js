@@ -161,7 +161,19 @@ class Lightbox {
     this.activeGroup = groupElements;
     this.currentIndex = startIndex;
     this.element.classList.add("is-open");
-    document.body.style.overflow = "hidden"; // Evitar scroll de fondo
+
+    // Bloquear scroll con compensación de layout shift
+    const scrollbarWidth =
+      window.innerWidth - document.documentElement.clientWidth;
+    if (scrollbarWidth > 0) {
+      document.body.style.paddingRight = `${scrollbarWidth}px`;
+      const header = document.querySelector(".header");
+      if (header) {
+        header.style.paddingRight = `${scrollbarWidth}px`;
+      }
+    }
+    document.body.style.overflow = "hidden";
+
     this.updateImageContent();
   }
 
@@ -170,10 +182,16 @@ class Lightbox {
    */
   close() {
     this.element.classList.remove("is-open");
-    document.body.style.overflow = ""; // Restaurar scroll
 
-    // Limpiar src al cerrar para liberar memoria y evitar flashes de imagen al reabrir
+    // Restaurar scroll y limpiar compensación de layout shift
     setTimeout(() => {
+      document.body.style.overflow = "";
+      document.body.style.paddingRight = "";
+      const header = document.querySelector(".header");
+      if (header) {
+        header.style.paddingRight = "";
+      }
+
       if (this.imgElement) {
         this.imgElement.src = "";
         this.imgElement.srcset = "";
