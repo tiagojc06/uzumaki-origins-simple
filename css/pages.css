@@ -672,6 +672,32 @@
     max-width: calc(
       100vw - 130px
     ); /* reserve 65px on each side for buttons, preventing overlap */
+    max-height: 100vh;
+    max-height: 100dvh;
+    box-sizing: border-box;
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    padding: var(--spacing-md) 0;
+  }
+
+  .char-detail__img-container {
+    width: 100%;
+    max-width: calc((100vh - 220px) * 3 / 4);
+    max-width: calc((100dvh - 220px) * 3 / 4);
+    aspect-ratio: 3 / 4;
+    margin: 0 auto;
+    flex-shrink: 1;
+  }
+
+  .char-detail__img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+  }
+
+  .char-detail__info {
+    flex-shrink: 0;
   }
 
   .char-detail__nav {
