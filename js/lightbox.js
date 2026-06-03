@@ -72,13 +72,25 @@ class Lightbox {
   bindEvents() {
     // Cierre
     const closeBtn = this.element.querySelector(".lightbox__close");
-    closeBtn.addEventListener("click", () => this.close());
+    closeBtn.addEventListener("click", (e) => {
+      e.stopPropagation();
+      this.close();
+    });
+
     this.element.addEventListener("click", (e) => {
       // Cerrar si se hace clic fuera del contenedor de la imagen o de los botones
       if (e.target === this.element) {
         this.close();
       }
     });
+
+    // Detener propagación en el contenedor de la imagen para evitar cierres accidentales
+    const container = this.element.querySelector(".lightbox__container");
+    if (container) {
+      container.addEventListener("click", (e) => {
+        e.stopPropagation();
+      });
+    }
 
     // Navegación
     const prevBtn = this.element.querySelector(".lightbox__nav--prev");

@@ -437,6 +437,9 @@
   padding: var(--spacing-xxs);
   display: flex;
   align-items: center;
+  touch-action: manipulation;
+  user-select: none;
+  -webkit-user-select: none;
   transition:
     color var(--transition-fast),
     transform var(--transition-fast);
@@ -465,6 +468,9 @@
   align-items: center;
   justify-content: center;
   cursor: pointer;
+  touch-action: manipulation;
+  user-select: none;
+  -webkit-user-select: none;
   transition:
     background-color var(--transition-fast),
     color var(--transition-fast),
@@ -479,7 +485,7 @@
 }
 
 .lightbox__nav:active {
-  transform: scale(0.9);
+  opacity: 0.7;
 }
 
 /* Lightbox caption */

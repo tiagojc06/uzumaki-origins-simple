@@ -451,7 +451,18 @@ function initCharacterSlider() {
     }
   };
 
-  closeBtn.addEventListener("click", closeOverlay);
+  const detailCard = overlay.querySelector(".char-detail");
+  if (detailCard) {
+    detailCard.addEventListener("click", (e) => {
+      e.stopPropagation();
+    });
+  }
+
+  closeBtn.addEventListener("click", (e) => {
+    e.stopPropagation();
+    closeOverlay();
+  });
+
   overlay.addEventListener("click", (e) => {
     if (e.target === overlay) {
       closeOverlay();

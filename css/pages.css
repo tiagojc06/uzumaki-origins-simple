@@ -625,6 +625,9 @@
   justify-content: center;
   cursor: pointer;
   z-index: 5;
+  touch-action: manipulation;
+  user-select: none;
+  -webkit-user-select: none;
   transition:
     background-color var(--transition-fast),
     transform var(--transition-fast);
@@ -647,6 +650,9 @@
   align-items: center;
   justify-content: center;
   cursor: pointer;
+  touch-action: manipulation;
+  user-select: none;
+  -webkit-user-select: none;
   transition:
     background-color var(--transition-fast),
     color var(--transition-fast),
@@ -660,7 +666,7 @@
 }
 
 .char-detail__nav:active {
-  transform: scale(0.9);
+  opacity: 0.7;
 }
 
 @media (max-width: 768px) {
