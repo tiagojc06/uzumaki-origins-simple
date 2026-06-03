@@ -168,6 +168,7 @@
 .hero__synopsis {
   font-size: var(--font-size-base);
   color: var(--color-text-primary);
+  margin-bottom: var(--spacing-md);
 }
 
 .hero__dl {
@@ -192,6 +193,29 @@
   color: var(--color-text-secondary);
 }
 
+/* --- Nueva Columna Central (Facade + Tags) --- */
+.hero__middle {
+  display: flex;
+  flex-direction: column;
+  gap: var(--spacing-sm);
+  width: 100%;
+}
+
+/* --- Contenedor de Etiquetas Inferior --- */
+.hero__tags-container {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  flex-grow: 1; /* Esto hace que se estire para igualar la altura de las otras columnas */
+  padding: var(--spacing-md);
+}
+
+/* Centrar las etiquetas dentro de su contenedor */
+.hero__tags-container .tags-list {
+  justify-content: center;
+  margin-bottom: 0 !important; /* Resetea márgenes residuales */
+}
+
 /* Tablet & Desktop Hero adjustments */
 @media (min-width: 768px) {
   .hero__title {
@@ -204,18 +228,21 @@
 
   .hero__portada-wrapper {
     display: flex;
+    flex: 0 0 220px;
+    align-self: center; /* EVITA EL RECORTE: Centra la portada verticalmente sin estirarla */
   }
 
   .hero__media {
     flex-direction: row;
-    align-items: center;
+    align-items: stretch; /* Stretch iguala las alturas */
   }
 
   .hero__portada-wrapper {
     flex: 0 0 220px;
   }
 
-  .hero__facade {
+  /* Aplicamos el flex a .hero__middle en vez de .hero__facade */
+  .hero__middle {
     flex: 1;
   }
 }
@@ -241,18 +268,50 @@
 }
 
 @media (min-width: 1200px) {
-  .hero__portada-wrapper {
+  .hero__grid {
     display: flex;
-    position: absolute;
-    left: -240px;
-    top: 50%;
-    transform: translateY(-50%);
-    z-index: 5;
+    flex-direction: row;
+    align-items: stretch; /* Estira las 3 columnas a la misma altura perfecta */
+    gap: var(--spacing-xl);
   }
 
   .hero__media {
-    position: relative;
-    padding-left: 20px;
+    display: contents; /* Desaparece para que Portada y Middle participen en el grid */
+  }
+
+  /* Columna 1: Portada */
+  .hero__portada-wrapper {
+    display: flex;
+    flex: 1 1 0%;
+    position: static;
+    transform: none;
+    align-self: center; /* La columna de la portada ya no se estira a la fuerza */
+  }
+
+  .hero__portada {
+    width: 100%;
+    height: auto; /* De 100% a auto para que mande el aspect-ratio */
+    aspect-ratio: 2 / 3; /* Mantiene la proporción clásica de póster */
+    object-fit: contain; /* Garantiza que la imagen se renderice completamente de forma íntegra */
+  }
+
+  /* Columna 2: Facade del Tráiler + Etiquetas */
+  .hero__middle {
+    flex: 2 2 0%;
+    gap: var(
+      --spacing-md
+    ); /* Da un poco más de aire entre facade y tags en escritorio */
+  }
+
+  /* Columna 3: Detalles / Steam Panel */
+  .hero__details {
+    flex: 1.5 1.5 0%;
+    display: flex;
+  }
+
+  /* Forzar que los paneles de estilo hereden la altura máxima */
+  .hero__details .steam-panel {
+    flex-grow: 1; /* Estira el fondo oscuro/blur hasta abajo */
   }
 }
 
