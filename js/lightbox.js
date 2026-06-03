@@ -4,6 +4,8 @@
  * Soporta navegación por grupo (Masonry), gestos táctiles (Swipe), leyendas y accesibilidad (A11y).
  */
 
+import { blockScroll, unblockScroll } from "./helpers.js";
+
 class Lightbox {
   constructor() {
     this.activeGroup = [];
@@ -163,16 +165,7 @@ class Lightbox {
     this.element.classList.add("is-open");
 
     // Bloquear scroll con compensación de layout shift
-    const scrollbarWidth =
-      window.innerWidth - document.documentElement.clientWidth;
-    if (scrollbarWidth > 0) {
-      document.body.style.paddingRight = `${scrollbarWidth}px`;
-      const header = document.querySelector(".header");
-      if (header) {
-        header.style.paddingRight = `${scrollbarWidth}px`;
-      }
-    }
-    document.body.style.overflow = "hidden";
+    blockScroll();
 
     this.updateImageContent();
   }
@@ -185,12 +178,7 @@ class Lightbox {
 
     // Restaurar scroll y limpiar compensación de layout shift
     setTimeout(() => {
-      document.body.style.overflow = "";
-      document.body.style.paddingRight = "";
-      const header = document.querySelector(".header");
-      if (header) {
-        header.style.paddingRight = "";
-      }
+      unblockScroll();
 
       if (this.imgElement) {
         this.imgElement.src = "";
