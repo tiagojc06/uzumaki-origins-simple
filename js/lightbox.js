@@ -4,7 +4,7 @@
  * Soporta navegación por grupo (Masonry), gestos táctiles (Swipe), leyendas y accesibilidad (A11y).
  */
 
-import { blockScroll, unblockScroll } from "./helpers.js";
+import { blockScroll, unblockScroll, initSwipe } from "./helpers.js";
 
 class Lightbox {
   constructor() {
@@ -118,40 +118,11 @@ class Lightbox {
     });
 
     // Gestos táctiles (Swipe)
-    this.element.addEventListener(
-      "touchstart",
-      (e) => {
-        this.touchStartX = e.changedTouches[0].screenX;
-      },
-      { passive: true },
+    initSwipe(
+      this.element,
+      () => this.showNext(),
+      () => this.showPrev(),
     );
-
-    this.element.addEventListener(
-      "touchend",
-      (e) => {
-        this.touchEndX = e.changedTouches[0].screenX;
-        this.handleSwipe();
-      },
-      { passive: true },
-    );
-  }
-
-  /**
-   * Detecta y procesa deslizamientos laterales en dispositivos móviles.
-   */
-  handleSwipe() {
-    const threshold = 50; // Umbral de píxeles para reconocer el swipe
-    const diff = this.touchEndX - this.touchStartX;
-
-    if (Math.abs(diff) > threshold) {
-      if (diff > 0) {
-        // Deslizamiento a la derecha -> Imagen anterior
-        this.showPrev();
-      } else {
-        // Deslizamiento a la izquierda -> Imagen siguiente
-        this.showNext();
-      }
-    }
   }
 
   /**

@@ -9,7 +9,7 @@ import { initTheme } from "./theme.js";
 import { initScrollAnimations } from "./animations.js";
 import { registerLightboxGroup } from "./lightbox.js";
 import { initContactoForm } from "./contacto.js";
-import { blockScroll, unblockScroll } from "./helpers.js";
+import { blockScroll, unblockScroll, initSwipe } from "./helpers.js";
 
 document.addEventListener("DOMContentLoaded", () => {
   // 1. Inicializar Módulos Globales
@@ -433,24 +433,35 @@ function initCharacterSlider() {
   });
 
   // Navegación dentro del overlay
+  const navigateToNext = () => {
+    let nextIdx = (currentOverlayIndex + 1) % charCards.length;
+    showCharacterDetails(nextIdx);
+  };
+
+  const navigateToPrev = () => {
+    let prevIdx = currentOverlayIndex - 1;
+    if (prevIdx < 0) {
+      prevIdx = charCards.length - 1;
+    }
+    showCharacterDetails(prevIdx);
+  };
+
   if (overlayPrevBtn) {
     overlayPrevBtn.addEventListener("click", (e) => {
       e.stopPropagation();
-      let prevIdx = currentOverlayIndex - 1;
-      if (prevIdx < 0) {
-        prevIdx = charCards.length - 1;
-      }
-      showCharacterDetails(prevIdx);
+      navigateToPrev();
     });
   }
 
   if (overlayNextBtn) {
     overlayNextBtn.addEventListener("click", (e) => {
       e.stopPropagation();
-      let nextIdx = (currentOverlayIndex + 1) % charCards.length;
-      showCharacterDetails(nextIdx);
+      navigateToNext();
     });
   }
+
+  // Gestos táctiles (Swipe)
+  initSwipe(overlay, navigateToNext, navigateToPrev);
 
   const closeOverlay = () => {
     if (!overlay.classList.contains("is-visible")) return;
