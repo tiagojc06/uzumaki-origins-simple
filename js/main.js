@@ -494,9 +494,8 @@ function initCharacterSlider() {
   });
 
   overlay.addEventListener("click", (e) => {
-    if (e.target === overlay) {
-      closeOverlay();
-    }
+    if (e.target.closest(".char-detail")) return;
+    closeOverlay();
   });
 
   document.addEventListener("keydown", (e) => {
