@@ -399,12 +399,10 @@
   object-fit: contain;
   border-radius: var(--border-radius-md);
   box-shadow: var(--shadow-card);
-  transform: scale(0.95);
-  transition: transform var(--transition-normal) ease-out;
 }
 
 .lightbox.is-open .lightbox__img {
-  transform: scale(1);
+  animation: scaleIn var(--transition-normal) ease-out forwards;
 }
 
 .modal-close-btn {

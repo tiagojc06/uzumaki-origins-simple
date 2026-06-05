@@ -160,3 +160,13 @@
     filter: blur(12px);
   }
 }
+
+/* --- Entrance Scale Animation for Modals --- */
+@keyframes scaleIn {
+  from {
+    transform: scale(0.95);
+  }
+  to {
+    transform: scale(1);
+  }
+}
