@@ -22,9 +22,6 @@ class Lightbox {
     this.bindEvents();
   }
 
-  /**
-   * Crea dinámicamente la estructura del Lightbox si no existe en el DOM.
-   */
   createDomStructure() {
     this.element = document.getElementById("lightbox-component");
     if (!this.element) {
@@ -46,10 +43,12 @@ class Lightbox {
             <use href="assets/icons/sprite.svg#chevron-left"></use>
           </svg>
         </button>
-        <div class="lightbox__container">
-          <img class="lightbox__img" src="" alt="" />
-          <div class="lightbox__caption">
-            <div class="lightbox__caption-content glass-caption"></div>
+        <div class="char-detail">
+          <div class="char-detail__img-container">
+            <img class="char-detail__img" src="" alt="" />
+          </div>
+          <div class="char-detail__info glass-caption">
+            <p class="char-detail__desc"></p>
           </div>
         </div>
         <button class="lightbox__nav lightbox__nav--next" aria-label="Imagen siguiente">
@@ -62,10 +61,8 @@ class Lightbox {
       document.body.appendChild(this.element);
     }
 
-    this.imgElement = this.element.querySelector(".lightbox__img");
-    this.captionElement = this.element.querySelector(
-      ".lightbox__caption-content",
-    );
+    this.imgElement = this.element.querySelector(".char-detail__img");
+    this.captionElement = this.element.querySelector(".char-detail__desc");
   }
 
   /**
@@ -87,7 +84,7 @@ class Lightbox {
     });
 
     // Detener propagación en el contenedor de la imagen para evitar cierres accidentales
-    const container = this.element.querySelector(".lightbox__container");
+    const container = this.element.querySelector(".char-detail");
     if (container) {
       container.addEventListener("click", (e) => {
         e.stopPropagation();
@@ -188,9 +185,6 @@ class Lightbox {
     this.updateImageContent();
   }
 
-  /**
-   * Actualiza el contenido (src, srcset y pie de foto) del visor basándose en el elemento actual.
-   */
   updateImageContent() {
     const currentTrigger = this.activeGroup[this.currentIndex];
     if (!currentTrigger) return;
@@ -200,24 +194,20 @@ class Lightbox {
       currentTrigger.tagName === "IMG"
         ? currentTrigger
         : currentTrigger.querySelector("img");
+
+    // Extraer ruta de alta resolución: Priorizar dataset y luego limpiar el sufijo de miniatura (-400w -> -800w)
     const src = imgInside
-      ? currentTrigger.dataset.largeSrc || imgInside.src
-      : "";
-    const srcset = imgInside
-      ? currentTrigger.dataset.largeSrcset || imgInside.srcset
+      ? currentTrigger.dataset.highres ||
+        (imgInside.currentSrc || imgInside.src).replace("-400w", "-800w")
       : "";
     const alt = imgInside ? imgInside.alt : "";
     const caption = currentTrigger.dataset.caption || alt;
 
     this.imgElement.classList.remove("is-visible");
 
-    // Inyectar datos
+    // Inyectar datos (removemos el srcset para forzar la carga de la imagen de alta resolución construida)
     this.imgElement.src = src;
-    if (srcset) {
-      this.imgElement.srcset = srcset;
-    } else {
-      this.imgElement.removeAttribute("srcset");
-    }
+    this.imgElement.removeAttribute("srcset");
     this.imgElement.alt = alt;
     this.captionElement.textContent = caption;
 
