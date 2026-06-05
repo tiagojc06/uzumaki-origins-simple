@@ -386,8 +386,11 @@
 
 .lightbox .char-detail {
   position: relative;
-  width: 90%;
-  max-width: 1000px;
+  width: fit-content;
+  max-width: min(
+    1000px,
+    calc(100vw - 200px)
+  ); /* Leaves 100px space on each side for the 50px navigation button and safe margins */
   display: flex;
   flex-direction: column;
   align-items: center;
@@ -487,6 +490,22 @@
 
 .lightbox__nav:active {
   opacity: 0.7;
+}
+
+@media (min-width: 769px) {
+  .lightbox__nav {
+    position: absolute;
+    top: 50%;
+    transform: translateY(-50%);
+  }
+
+  .lightbox__nav--prev {
+    left: max(24px, calc(50% - 500px - 80px));
+  }
+
+  .lightbox__nav--next {
+    right: max(24px, calc(50% - 500px - 80px));
+  }
 }
 
 /* Note: Lightbox caption uses .char-detail__info and .char-detail__desc for unification */
