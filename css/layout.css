@@ -177,6 +177,19 @@ section[id] {
     border-bottom var(--transition-normal);
 }
 
+/* Compensar el scrollbar bloqueado en elementos fijos/sticky de ancho completo */
+body.scroll-blocked .header {
+  box-sizing: border-box !important;
+  width: 100vw !important;
+  padding-right: var(--scrollbar-width, 0px) !important;
+  transition: none !important; /* Cancela animaciones para evitar desajuste visual instantáneo */
+}
+
+body.scroll-blocked [data-scrollbar-compensate] {
+  padding-right: var(--scrollbar-width, 0px) !important;
+  transition: none !important;
+}
+
 .header__container {
   display: flex;
   align-items: center;
