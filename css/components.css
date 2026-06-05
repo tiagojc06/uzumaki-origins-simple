@@ -375,6 +375,8 @@
   transition:
     opacity var(--transition-normal),
     visibility var(--transition-normal);
+  touch-action: pan-y;
+  overscroll-behavior-x: none;
 }
 
 .lightbox.is-open {
