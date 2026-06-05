@@ -36,7 +36,7 @@ class Lightbox {
       this.element.setAttribute("aria-label", "Visualizador de imágenes");
 
       this.element.innerHTML = `
-        <button class="lightbox__close" aria-label="Cerrar visualizador">
+        <button class="modal-close-btn" aria-label="Cerrar visualizador">
           <svg class="icon-svg" aria-hidden="true">
             <use href="assets/icons/sprite.svg#x"></use>
           </svg>
@@ -73,7 +73,7 @@ class Lightbox {
    */
   bindEvents() {
     // Cierre
-    const closeBtn = this.element.querySelector(".lightbox__close");
+    const closeBtn = this.element.querySelector(".modal-close-btn");
     closeBtn.addEventListener("click", (e) => {
       e.stopPropagation();
       this.close();

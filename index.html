@@ -543,12 +543,12 @@
 
       <!-- TRAILER MODAL (DIALOG) -->
       <dialog id="trailer-dialog" class="dialog-modal">
+        <button class="modal-close-btn" aria-label="Cerrar reproductor">
+          <svg class="icon-svg" aria-hidden="true">
+            <use href="assets/icons/sprite.svg#x"></use>
+          </svg>
+        </button>
         <div class="dialog-modal__container">
-          <button class="dialog-modal__close" aria-label="Cerrar reproductor">
-            <svg class="icon-svg" aria-hidden="true">
-              <use href="assets/icons/sprite.svg#x"></use>
-            </svg>
-          </button>
           <!-- Iframe sin src para optimizar carga. Inyectado vía JS al abrir -->
           <iframe
             class="dialog-modal__video"
@@ -1429,6 +1429,16 @@
         aria-label="Detalles de personaje ampliado"
       >
         <button
+          id="char-expanded-close"
+          class="modal-close-btn"
+          aria-label="Cerrar detalles"
+        >
+          <svg class="icon-svg" aria-hidden="true">
+            <use href="assets/icons/sprite.svg#x"></use>
+          </svg>
+        </button>
+
+        <button
           id="char-expanded-prev"
           class="char-detail__nav char-detail__nav--prev"
           aria-label="Personaje anterior"
@@ -1439,16 +1449,6 @@
         </button>
 
         <div class="char-detail">
-          <button
-            id="char-expanded-close"
-            class="char-detail__close"
-            aria-label="Cerrar detalles"
-          >
-            <svg class="icon-svg" aria-hidden="true">
-              <use href="assets/icons/sprite.svg#x"></use>
-            </svg>
-          </button>
-
           <div class="char-detail__img-container">
             <img class="char-detail__img" src="" alt="" />
           </div>

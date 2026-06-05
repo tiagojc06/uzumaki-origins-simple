@@ -489,7 +489,7 @@ function initCharacterSlider() {
 function initTrailerVideo() {
   const facade = document.getElementById("trailer-facade");
   const dialog = document.getElementById("trailer-dialog");
-  const closeBtn = dialog ? dialog.querySelector(".dialog-modal__close") : null;
+  const closeBtn = dialog ? dialog.querySelector(".modal-close-btn") : null;
   const iframe = dialog ? dialog.querySelector(".dialog-modal__video") : null;
 
   if (!facade || !dialog || !closeBtn || !iframe) return;
@@ -602,5 +602,3 @@ function initKageBunshinEasterEgg() {
     }, 2000);
   };
 }
-
-

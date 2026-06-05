@@ -615,34 +615,6 @@
   object-fit: cover;
 }
 
-.char-detail__close {
-  position: absolute;
-  top: var(--spacing-sm);
-  right: var(--spacing-sm);
-  background-color: rgba(0, 0, 0, 0.5);
-  border: none;
-  color: #ffffff;
-  border-radius: var(--border-radius-full);
-  width: 36px;
-  height: 36px;
-  display: flex;
-  align-items: center;
-  justify-content: center;
-  cursor: pointer;
-  z-index: 5;
-  touch-action: manipulation;
-  user-select: none;
-  -webkit-user-select: none;
-  transition:
-    background-color var(--transition-fast),
-    transform var(--transition-fast);
-}
-
-.char-detail__close:hover {
-  background-color: var(--color-brand-primary);
-  transform: scale(1.1);
-}
-
 .char-detail__nav {
   position: relative; /* relative positioning to sit on the sides of the card in flex row */
   background: rgba(0, 0, 0, 0.4);
