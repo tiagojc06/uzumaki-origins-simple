@@ -649,7 +649,7 @@
 @media (max-width: 768px) {
   .char-expanded-overlay {
     gap: 0;
-    padding-top: 60px;
+    padding: 60px var(--spacing-md) var(--spacing-md) var(--spacing-md);
     box-sizing: border-box;
   }
 
@@ -658,9 +658,10 @@
     flex-direction: column;
     width: min-content;
     max-width: 85vw;
+    height: auto;
     box-sizing: border-box;
     justify-content: center;
-    padding: var(--spacing-md) 0;
+    padding: 0;
   }
 
   .char-detail__img-container {
