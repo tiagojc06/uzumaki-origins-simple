@@ -490,30 +490,21 @@
 @media (max-width: 768px) {
   .lightbox {
     gap: 0;
+    padding-top: 60px;
+    box-sizing: border-box;
   }
 
   .lightbox__container {
-    max-width: calc(
-      100vw - 130px
-    ); /* reserves 65px on each side for buttons, preventing overlap on mobile */
+    max-width: 90vw;
   }
 
   .lightbox__nav {
-    position: absolute;
-    top: 50%;
-    transform: translateY(-50%);
-  }
-
-  .lightbox__nav--prev {
-    left: 12px;
-  }
-
-  .lightbox__nav--next {
-    right: 12px;
+    display: none;
   }
 
   .modal-close-btn {
-    top: 16px;
-    right: 16px;
+    top: 15px;
+    right: 15px;
+    padding: 10px;
   }
 }
