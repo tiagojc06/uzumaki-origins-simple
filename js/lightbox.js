@@ -152,6 +152,7 @@ class Lightbox {
     const handleTransitionEnd = (e) => {
       if (e.target !== this.element) return;
 
+      this.element.removeEventListener("transitionend", handleTransitionEnd);
       unblockScroll();
 
       if (this.imgElement) {
@@ -164,9 +165,7 @@ class Lightbox {
       }
     };
 
-    this.element.addEventListener("transitionend", handleTransitionEnd, {
-      once: true,
-    });
+    this.element.addEventListener("transitionend", handleTransitionEnd);
   }
 
   /**

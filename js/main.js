@@ -74,12 +74,11 @@ function initMobileMenu() {
 
     const handleTransitionEnd = (e) => {
       if (e.target !== offcanvas) return;
+      offcanvas.removeEventListener("transitionend", handleTransitionEnd);
       unblockScroll();
     };
 
-    offcanvas.addEventListener("transitionend", handleTransitionEnd, {
-      once: true,
-    });
+    offcanvas.addEventListener("transitionend", handleTransitionEnd);
   };
 
   openBtn.addEventListener("click", openMenu);
@@ -470,6 +469,7 @@ function initCharacterSlider() {
 
     const handleTransitionEnd = (e) => {
       if (e.target !== overlay) return;
+      overlay.removeEventListener("transitionend", handleTransitionEnd);
       unblockScroll();
       // Limpiar imagen para liberar memoria
       const imgContainer = overlay.querySelector(".char-detail__img-container");
@@ -478,9 +478,7 @@ function initCharacterSlider() {
       }
     };
 
-    overlay.addEventListener("transitionend", handleTransitionEnd, {
-      once: true,
-    });
+    overlay.addEventListener("transitionend", handleTransitionEnd);
   };
 
   const detailCard = overlay.querySelector(".char-detail");
