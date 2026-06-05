@@ -7,14 +7,16 @@
  * Bloquea el scroll del cuerpo y añade padding para evitar el layout shift.
  */
 export function blockScroll() {
-  const scrollbarWidth = window.innerWidth - document.documentElement.clientWidth;
+  const scrollbarWidth =
+    window.innerWidth - document.documentElement.clientWidth;
   if (scrollbarWidth > 0) {
+    document.documentElement.style.setProperty(
+      "--scrollbar-width",
+      `${scrollbarWidth}px`,
+    );
     document.body.style.paddingRight = `${scrollbarWidth}px`;
-    const header = document.querySelector(".header");
-    if (header) {
-      header.style.paddingRight = `${scrollbarWidth}px`;
-    }
   }
+  document.body.classList.add("scroll-blocked");
   document.body.style.overflow = "hidden";
 }
 
@@ -22,10 +24,8 @@ export function blockScroll() {
  * Libera el scroll del cuerpo y limpia el padding.
  */
 export function unblockScroll() {
+  document.body.classList.remove("scroll-blocked");
   document.body.style.overflow = "";
   document.body.style.paddingRight = "";
-  const header = document.querySelector(".header");
-  if (header) {
-    header.style.paddingRight = "";
-  }
+  document.documentElement.style.setProperty("--scrollbar-width", "0px");
 }

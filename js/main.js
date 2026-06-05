@@ -67,9 +67,19 @@ function initMobileMenu() {
   };
 
   const closeMenu = () => {
+    if (!offcanvas.classList.contains("is-open")) return;
+
     offcanvas.classList.remove("is-open");
     overlay.classList.remove("is-visible");
-    unblockScroll();
+
+    const handleTransitionEnd = (e) => {
+      if (e.target !== offcanvas) return;
+      unblockScroll();
+    };
+
+    offcanvas.addEventListener("transitionend", handleTransitionEnd, {
+      once: true,
+    });
   };
 
   openBtn.addEventListener("click", openMenu);
@@ -443,13 +453,23 @@ function initCharacterSlider() {
   }
 
   const closeOverlay = () => {
+    if (!overlay.classList.contains("is-visible")) return;
+
     overlay.classList.remove("is-visible");
-    unblockScroll();
-    // Limpiar imagen para liberar memoria
-    const imgContainer = overlay.querySelector(".char-detail__img-container");
-    if (imgContainer) {
-      imgContainer.innerHTML = "";
-    }
+
+    const handleTransitionEnd = (e) => {
+      if (e.target !== overlay) return;
+      unblockScroll();
+      // Limpiar imagen para liberar memoria
+      const imgContainer = overlay.querySelector(".char-detail__img-container");
+      if (imgContainer) {
+        imgContainer.innerHTML = "";
+      }
+    };
+
+    overlay.addEventListener("transitionend", handleTransitionEnd, {
+      once: true,
+    });
   };
 
   const detailCard = overlay.querySelector(".char-detail");

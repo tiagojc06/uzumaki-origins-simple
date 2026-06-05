@@ -51,6 +51,9 @@
   --color-feedback-success: #27ae60; /* Ninjutsu Médico */
   --color-feedback-error: #d32f2f; /* Kyuubi Red */
   --color-feedback-info: #00d4ff; /* Pure Chakra Blue */
+
+  /* Layout Shift scrollbar compensation */
+  --scrollbar-width: 0px;
 }
 
 /* Light theme values */

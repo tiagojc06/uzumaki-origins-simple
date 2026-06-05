@@ -174,10 +174,13 @@ class Lightbox {
    * Cierra el visualizador del lightbox.
    */
   close() {
+    if (!this.element.classList.contains("is-open")) return;
+
     this.element.classList.remove("is-open");
 
-    // Restaurar scroll y limpiar compensación de layout shift
-    setTimeout(() => {
+    const handleTransitionEnd = (e) => {
+      if (e.target !== this.element) return;
+
       unblockScroll();
 
       if (this.imgElement) {
@@ -188,7 +191,11 @@ class Lightbox {
       if (this.captionElement) {
         this.captionElement.textContent = "";
       }
-    }, 300);
+    };
+
+    this.element.addEventListener("transitionend", handleTransitionEnd, {
+      once: true,
+    });
   }
 
   /**
